@@ -4,7 +4,1653 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Informa Apps - Bedroom Department</title>
+    <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informa Apps - Bedroom Department</title>
     
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- TAILWINDCSS (Untuk layouting dasar) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { primary: '#3B82C4', dark: '#1F2E3D' } } } }
+    </script>
+
+    <!-- UNIFIED THEME CSS (Gaya Premium TabVault diterapkan Global) -->
+    <style>
+        :root{
+            --bg: #EAF4FF;
+            --panel: #FFFFFF;
+            --panel-2: #F1F8FF;
+            --border: #D7E7F7;
+            --gold: #3B82C4;
+            --gold-soft: #8FC1EA;
+            --cream: #1F2E3D;
+            --muted: #6B84A0;
+            --sage: #3E9A6D;
+            --sage-soft: rgba(62,154,109,0.12);
+            --copper: #C07A3E;
+            --copper-soft: rgba(192,122,62,0.12);
+            --danger: #C0392B;
+            --danger-soft: rgba(192,57,43,0.10);
+            --purple: #8e44ad;
+            --purple-soft: rgba(142,68,173,0.12);
+            --radius: 14px;
+            --shadow: 0 16px 40px -18px rgba(31,46,61,0.25);
+        }
+        
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(1200px 600px at 15% -10%, rgba(59,130,196,0.10), transparent 60%),
+                        radial-gradient(900px 500px at 100% 0%, rgba(59,130,196,0.07), transparent 55%),
+                        var(--bg);
+            color: var(--cream);
+            font-family: 'Manrope', sans-serif;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hidden { display: none !important; }
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 28px 100px; }
+
+        /* HEADER GLOBAL */
+        header { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; border-bottom:1px solid var(--border); padding-bottom:28px; margin-bottom:34px; flex-wrap:wrap; }
+        .brand-mark { display:flex; align-items:center; gap:14px; }
+        .seal { height:46px; width:auto; min-width: 46px; border-radius:8px; border:1.5px solid var(--gold); display:flex;align-items:center;justify-content:center; font-family:'Fraunces', serif; font-weight:600; font-size:14px;color:var(--gold); flex-shrink:0; position:relative; overflow:hidden; background:var(--panel-2); padding:0 8px; }
+        .seal img { height:100%; width:auto; max-width:100%; object-fit:contain; border-radius:6px; display:block; margin:-2px;}
+        .seal::before { content:''; position:absolute;inset:4px; border:1px dashed var(--gold-soft); border-radius:4px; pointer-events:none; }
+        h1 { font-family:'Playfair Display', serif; font-weight:700; font-size:32px; letter-spacing:0.5px; margin:0; color:var(--cream); }
+        .eyebrow { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+        .tagline { font-size:13.5px; color:var(--muted); max-width:360px; text-align:right; line-height:1.5; font-style:italic; font-family:'Fraunces', serif; }
+
+        /* NAV MASTER */
+        .master-nav-container { display: flex; justify-content: center; gap: 12px; padding: 20px 10px; position: sticky; top: 0; z-index: 50; background: rgba(234, 244, 255, 0.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+        .mbtn { background: transparent; border: 1px solid var(--muted); color: var(--muted); padding: 10px 24px; border-radius: 30px; font-weight: 700; font-family: 'Manrope', sans-serif; font-size: 14px; cursor: pointer; transition: all 0.2s; }
+        .mbtn:hover { border-color: var(--gold); color: var(--gold); }
+        .mbtn.active { background: linear-gradient(180deg, #5FA3DA, var(--gold)); color: #FFF; border-color: transparent; box-shadow: 0 4px 12px rgba(59, 130, 196, 0.3); }
+
+        /* CARDS & PANELS */
+        .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:34px; }
+        .stat-card { background:linear-gradient(160deg, var(--panel), var(--panel-2)); border:1px solid var(--border); border-radius:var(--radius); padding:24px 26px; position:relative; overflow:hidden; }
+        .stat-card::after { content:''; position:absolute; right:-30px;top:-30px; width:110px;height:110px; border-radius:50%; border:1px solid rgba(201,166,75,0.12); }
+        .stat-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
+        .stat-value { font-family:'Fraunces', serif; font-size:44px; font-weight:600; margin:0; line-height:1; }
+        .stat-value.gold {color:var(--gold);} .stat-value.sage {color:var(--sage);} .stat-value.copper {color:var(--copper);}
+        .stat-foot {font-size:12px;color:var(--muted);margin-top:10px;}
+        
+        .panel { background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:28px 30px; margin-bottom:36px; box-shadow:var(--shadow); }
+        .panel h2 { font-family:'Fraunces', serif; font-size:19px; font-weight:600; margin:0 0 4px; color:var(--cream); }
+        .panel .sub {font-size:12.5px;color:var(--muted);margin:0 0 20px;}
+
+        /* TABS SUB-MENU */
+        .sub-nav { display: flex; gap: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+        .sub-nav-btn { background: none; border: none; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 600; color: var(--muted); padding: 10px 4px; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
+        .sub-nav-btn:hover { color: var(--gold); }
+        .sub-nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+        .bt-tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .bt-tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* FORMS & INPUTS */
+        form { display:grid; gap:14px; margin:0; }
+        .form-grid-3 { grid-template-columns: 1.3fr 1fr auto; align-items: end; }
+        .form-grid-2 { grid-template-columns: 1fr 1fr; align-items: start; }
+        label { display:block; font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+        input[type=text], input[type=password], input[type=number], input[type=date], select { width:100%; background:#FFFFFF; border:1px solid var(--border); border-radius:8px; padding:12px 14px; color:var(--cream); font-family:'Manrope', sans-serif; font-size:14.5px; outline:none; transition:border-color .15s ease; appearance:none; -webkit-appearance:none; }
+        select { background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%236B84A0'/></svg>"); background-repeat:no-repeat; background-position:right 14px center; padding-right:34px; }
+        select:disabled, input:disabled {opacity:.5; cursor:not-allowed;}
+        input:focus, select:focus {border-color:var(--gold);}
+        
+        button { font-family:'Manrope', sans-serif; font-weight:700; font-size:13.5px; letter-spacing:0.4px; border:none; border-radius:8px; padding:12.5px 22px; cursor:pointer; transition:transform .12s ease, filter .12s ease; white-space:nowrap; }
+        button:active {transform:translateY(1px);}
+        .btn-primary { background:linear-gradient(180deg, #5FA3DA, var(--gold)); color:#FFFFFF; }
+        .btn-primary:hover {filter:brightness(1.07);}
+        .btn-primary:disabled {opacity:.5;cursor:not-allowed;}
+        .btn-danger { background:linear-gradient(180deg, #D9695B, var(--danger)); color:#FFFFFF; }
+        .btn-danger:hover {filter:brightness(1.07);}
+        .btn-secondary { background:transparent; border:1px solid var(--border); color:var(--muted); padding:10px 18px; border-radius:8px; }
+        .btn-secondary:hover {border-color:var(--muted); color: var(--cream);}
+
+        /* TABLES */
+        .ledger-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
+        .ledger-head h2 { font-family:'Fraunces', serif; font-size:19px; margin:0; }
+        table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+        thead th { text-align:left; font-size:10.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--muted); padding:16px 20px; border-bottom:1px solid var(--border); font-weight:600; }
+        tbody td { padding:16px 20px; font-size:14px; border-bottom:1px solid rgba(58,49,40,0.5); color:var(--cream); vertical-align:middle; }
+        tbody tr:last-child td {border-bottom:none;}
+        tbody tr:hover {background:rgba(59,130,196,0.04);}
+        .peminjam-cell { display:flex; align-items:center; gap:10px; }
+        .peminjam-foto { width:32px;height:32px; border-radius:50%; object-fit:cover; border:1px solid var(--border); background:var(--panel-2); flex-shrink:0; }
+        .nomor-tab { font-family:'IBM Plex Mono', monospace; color:var(--gold); font-size:13px; font-weight: 500;}
+        .tanggal { font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--muted); }
+        
+        /* STAMPS / BADGES */
+        .stamp { display:inline-flex; align-items:center; gap:6px; padding:5px 12px 5px 10px; border-radius:20px; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; border:1px solid transparent; }
+        .stamp.dipinjam {background:var(--copper-soft); color:var(--copper); border-color:rgba(192,122,62,0.35);}
+        .stamp.kembali {background:var(--sage-soft); color:var(--sage); border-color:rgba(124,155,126,0.35);}
+        .stamp.batal {background:#F1F5F9; color:#64748B; border-color:#CBD5E1;}
+        .stamp::before {content:'●'; font-size:8px;}
+        
+        .btn-return { background:transparent; border:1px solid var(--sage); color:var(--sage); padding:7px 14px; font-size:12px; font-weight:600; border-radius:6px; }
+        .btn-return:hover {background:var(--sage-soft);}
+        .btn-delete { background:transparent; border:1px solid transparent; color:var(--muted); font-size:16px; padding:4px 8px; }
+        .btn-delete:hover {color:var(--danger); border-color:rgba(178,81,70,0.4);}
+        .empty-state { text-align:center; padding:60px 20px; color:var(--muted); }
+        .empty-state .glyph { font-family:'Fraunces', serif; font-size:30px; color:var(--gold-soft); margin-bottom:10px; }
+        
+        /* ALERTS & MODALS */
+        .toast { position:fixed; bottom:28px;left:50%; transform:translateX(-50%) translateY(20px); background:var(--panel-2); border:1px solid var(--gold); color:var(--cream); padding:13px 22px; border-radius:9px; font-size:13.5px; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:all .25s ease; z-index:999; }
+        .toast.show {opacity:1; transform:translateX(-50%) translateY(0);}
+        .config-banner { background:rgba(192,57,43,0.08); border:1px solid rgba(192,57,43,0.35); color:#8B2E22; padding:14px 20px; border-radius:10px; font-size:13px; margin-bottom:30px; display:none; }
+        
+        .modal-overlay { display:none; position:fixed; inset:0; background:rgba(31,46,61,0.7); backdrop-filter:blur(4px); z-index:200; align-items:center; justify-content:center; padding:20px; }
+        .modal-overlay.show {display:flex;}
+        .modal-box { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:32px 30px; width:100%; max-width:340px; box-shadow:var(--shadow); }
+        .modal-box h3 { font-family:'Fraunces', serif; margin:0 0 6px; color:var(--cream); font-size:22px; }
+        .modal-box .sub { font-size:12.5px; color:var(--muted); margin:0 0 20px; }
+        .modal-error { font-size:12px; color:var(--danger); min-height:16px; margin:0 0 12px; }
+        .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:20px; }
+
+        /* LIVE TIMER SPESIFIK BREAKTIME */
+        .timer-box { background: linear-gradient(160deg, var(--cream), #0f172a); border-radius: 16px; padding: 30px 20px; text-align: center; color: white; box-shadow: inset 0 4px 20px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); margin: 20px 0; }
+        .live-timer { font-family: 'IBM Plex Mono', monospace; font-size: 5rem; font-weight: 700; line-height: 1; margin: 10px 0; }
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0.3; } }
+        .spin-slow { animation: spin 3s linear infinite; }
+
+        @media (max-width:720px){
+            .stats {grid-template-columns:1fr;}
+            .form-grid-3, .form-grid-2 {grid-template-columns:1fr;}
+            header {flex-direction:column; align-items:flex-start;}
+            .tagline {text-align:left;}
+            table, thead, tbody, th, td, tr {display:block;}
+            thead {display:none;}
+            tbody tr { border-bottom:1px solid var(--border); padding:14px 18px; margin-bottom: 8px; background: #fff; border-radius: 8px; }
+            tbody td {border:none; padding:6px 0; display:flex; justify-content:space-between; align-items: center; gap:12px;}
+            tbody td::before {content:attr(data-label); color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px;}
+            .master-nav-container { padding: 15px 10px; }
+            .mbtn { padding: 8px 16px; font-size: 12px;}
+            .live-timer { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MASTER NAVIGATION TABS -->
+    <div class="master-nav-container">
+        <button onclick="switchMasterApp('breaktime')" id="mbtn-breaktime" class="mbtn active">
+            <i class="fa-solid fa-mug-hot mr-1"></i> Sistem Istirahat
+        </button>
+        <button onclick="switchMasterApp('tabvault')" id="mbtn-tabvault" class="mbtn">
+            <i class="fa-solid fa-tablet-screen-button mr-1"></i> Ledger Tab
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- APP 1: BREAKTIME PRO (SISTEM ISTIRAHAT)    -->
+    <!-- ========================================== -->
+    <div id="appContainer-breaktime" class="block w-full">
+        
+        <!-- LOGIN VIEW BREAKTIME -->
+        <div id="bt_loginView" class="modal-overlay show" style="position: fixed; background: var(--bg);">
+            <div class="modal-box" style="box-shadow: 0 20px 50px rgba(31,46,61,0.1);">
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <div class="seal" style="margin: 0 auto 16px; width: 60px; height: 60px;"><i class="fa-solid fa-mug-hot text-2xl"></i></div>
+                    <h3>BreakTime Pro</h3>
+                    <p class="sub">Portal Autentikasi Karyawan</p>
+                </div>
+                
+                <form id="bt_loginForm" style="display: flex; flex-direction: column;">
+                    <div>
+                        <label>Otoritas (Role)</label>
+                        <select id="bt_loginRole" required>
+                            <option value="">-- Menghubungkan... --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Nama Karyawan</label>
+                        <select id="bt_loginSelect" required disabled>
+                            <option value="">-- Pilih Otoritas Dulu --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>PIN Akses</label>
+                        <input type="password" id="bt_loginPin" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" id="bt_btnLoginBtn" disabled class="btn-primary" style="margin-top: 10px;">
+                        Tunggu Sebentar...
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD BREAKTIME -->
+        <div id="bt_appView" class="hidden">
+            <div class="wrap" style="padding-top: 20px;">
+                <header>
+                    <div class="brand-mark">
+                        <div class="seal">BRK</div>
+                        <div>
+                            <p class="eyebrow">Sistem Manajemen Waktu</p>
+                            <h1>BREAKTIME PRO</h1>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <p class="eyebrow" id="bt_navUserRole" style="margin:0;">Role</p>
+                        <h2 style="font-family:'Fraunces', serif; font-size:18px; margin: 2px 0 10px; color: var(--gold);" id="bt_navUserName">Nama</h2>
+                        <button onclick="bt_logout()" class="btn-secondary" style="padding:6px 14px; font-size:11px;"><i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Keluar</button>
+                    </div>
+                </header>
+
+                <div class="sub-nav">
+                    <button onclick="bt_switchTab('bt_listTab')" id="bt_btn-listTab" class="sub-nav-btn active">Dashboard Status</button>
+                    <button onclick="bt_switchTab('bt_formTab')" id="bt_btn-formTab" class="sub-nav-btn">Panel Pribadi</button>
+                </div>
+
+                <div id="bt_capacityHeaders" class="stats">
+                    <div class="stat-card">
+                        <p class="stat-label">Kapasitas SMT</p>
+                        <p id="bt_headcountSMT" class="stat-value gold">0/4</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Kapasitas PS</p>
+                        <p id="bt_headcountPS" class="stat-value copper">0/3</p>
+                    </div>
+                </div>
+
+                <!-- TAB 1: DASHBOARD (RIWAYAT) -->
+                <section id="bt_listTab" class="bt-tab-content active">
+                    <div class="ledger-head">
+                        <h2>Monitoring Istirahat Hari Ini</h2>
+                        <button id="bt_btnRefresh" onclick="bt_refreshData()" class="btn-secondary">
+                            <i class="fa-solid fa-arrows-rotate mr-2"></i> Segarkan Sinkronisasi
+                        </button>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Karyawan</th>
+                                <th>Status & Timer</th>
+                                <th>Alasan</th>
+                                <th style="text-align: right;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bt_tableBody"></tbody>
+                    </table>
+                    
+                    <div id="bt_emptyState" class="hidden empty-state">
+                        <div class="glyph">☕</div>
+                        Belum ada aktivitas istirahat hari ini.
+                    </div>
+                </section>
+
+                <!-- TAB 2: FORM / MONITOR PRIBADI -->
+                <section id="bt_formTab" class="bt-tab-content panel">
+                    <div id="bt_statusQuotaPanel" class="mb-6 hidden" style="padding: 16px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border);"></div>
+
+                    <form id="bt_formIzin" class="form-grid-2">
+                        <div class="col-span-full border-b border-gray-200 pb-2 mb-2 flex justify-between items-center" style="grid-column: 1 / -1;">
+                            <h2>Form Pengajuan Baru</h2>
+                            <button type="button" onclick="bt_refreshData(false)" class="btn-secondary" style="padding:6px 12px; font-size:11px;">
+                                <i class="fa-solid fa-arrows-rotate mr-1"></i> Segarkan Data
+                            </button>
+                        </div>
+                        
+                        <div style="grid-column: 1 / -1; background: var(--danger-soft); padding: 14px; border-radius: 8px; border: 1px dashed rgba(192,57,43,0.3); margin-bottom: 10px;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--danger); margin:0;">
+                                <input type="checkbox" id="bt_isDarurat" onchange="bt_toggleDaruratMode()" style="width: auto; margin:0;">
+                                <span style="font-weight: 700; font-size: 12px;">AJUKAN IZIN KHUSUS / DARURAT (Butuh MGR)</span>
+                            </label>
+                            
+                            <div id="bt_daruratInputs" class="hidden mt-3 pt-3 border-t" style="border-color: rgba(192,57,43,0.1);">
+                                <label for="bt_waktuDarurat" style="color: var(--danger);">Durasi Darurat (Menit)</label>
+                                <input type="number" id="bt_waktuDarurat" min="1" placeholder="Contoh: 60">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label>Nama</label>
+                            <input type="text" id="bt_formNama" readonly disabled>
+                        </div>
+                        <div>
+                            <label>NIK & Departemen</label>
+                            <input type="text" id="bt_formNikDept" readonly disabled>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <label>Alasan</label>
+                            <select id="bt_alasan" required>
+                                <option value="">-- Pilih Alasan --</option>
+                                <option value="Makan Siang">Makan Siang</option>
+                                <option value="Ibadah">Ibadah</option>
+                                <option value="Makan & Ibadah">Makan & Ibadah</option>
+                                <option value="Keperluan Medis / Pribadi">Keperluan Medis / Pribadi</option>
+                            </select>
+                        </div>
+
+                        <div style="grid-column: 1 / -1; text-align: right; margin-top: 10px;">
+                            <button type="submit" id="bt_btnSubmit" class="btn-primary">Ajukan Istirahat →</button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+        </div>
+        <div class="toast" id="bt_toast"></div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- APP 2: TABVAULT (LEDGER PEMINJAMAN)        -->
+    <!-- ========================================== -->
+    <div id="appContainer-tabvault" class="hidden w-full">
+        <div class="wrap" style="padding-top: 20px;">
+            <header>
+                <div class="brand-mark">
+                <div class="seal">TAB<img src="img/logo.jpeg" alt="" onerror="this.style.display='none'"></div>
+                <div>
+                    <p class="eyebrow">Ledger Aset Digital</p>
+                    <h1>PEMINJAMAN TAB</h1>
+                </div>
+                </div>
+                <p class="tagline">"Setiap tablet yang keluar, tercatat. Setiap yang kembali, terstempel."</p>
+            </header>
+
+            <div class="config-banner" id="tv_configBanner">⚠️ API_URL belum diatur.</div>
+
+            <section class="stats">
+                <div class="stat-card">
+                <p class="stat-label">Total Tercatat</p>
+                <p class="stat-value gold" id="tv_statTotal">–</p>
+                <p class="stat-foot">Seluruh entri peminjaman</p>
+                </div>
+                <div class="stat-card">
+                <p class="stat-label">Sedang Dipinjam</p>
+                <p class="stat-value copper" id="tv_statOut">–</p>
+                <p class="stat-foot">Belum ditandai kembali</p>
+                </div>
+                <div class="stat-card">
+                <p class="stat-label">Sudah Kembali</p>
+                <p class="stat-value sage" id="tv_statIn">–</p>
+                <p class="stat-foot">Selesai siklus peminjaman</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Catat Peminjaman Baru</h2>
+                <p class="sub">Pilih nama peminjam dan nomor tab untuk membuka entri baru di ledger.</p>
+                <form id="tv_borrowForm" class="form-grid-3">
+                <div>
+                    <label for="tv_nama">Nama Peminjam</label>
+                    <select id="tv_nama" required>
+                    <option value="" disabled selected>Pilih nama…</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="tv_nomorTab">Nomor Tab</label>
+                    <select id="tv_nomorTab" required>
+                    <option value="" disabled selected>Pilih nomor tab…</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" id="tv_submitBtn">Pinjamkan →</button>
+                </form>
+            </section>
+
+            <section>
+                <div class="ledger-head">
+                <h2>Buku Ledger</h2>
+                <div class="search-box" style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <input type="text" id="tv_searchInput" placeholder="Cari nama / tab…" />
+                    <input type="date" id="tv_dateFilter" title="Filter riwayat berdasarkan tanggal peminjaman" />
+                    <button type="button" class="btn-secondary" id="tv_clearDateFilter" style="display:none; padding:12px 14px;">✕</button>
+                </div>
+                </div>
+                <table>
+                <thead>
+                    <tr>
+                    <th>Nama</th>
+                    <th>Nomor Tab</th>
+                    <th>Peminjaman</th>
+                    <th>Kembali</th>
+                    <th>SPV Penerima</th>
+                    <th>Status</th>
+                    <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tv_tableBody">
+                    <tr><td colspan="7"><div class="empty-state"><div class="glyph">⟳</div>Memuat data…</div></td></tr>
+                </tbody>
+                </table>
+            </section>
+        </div>
+
+        <div class="toast" id="tv_toast"></div>
+
+        <div class="modal-overlay" id="tv_returnModal">
+            <div class="modal-box">
+                <h3>Tandai Kembali</h3>
+                <p class="sub">Pilih SPV yang menerima tablet ini.</p>
+                <label for="tv_spvSelect">Nama SPV</label>
+                <select id="tv_spvSelect">
+                <option value="" disabled selected>Pilih SPV…</option>
+                </select>
+                <div class="modal-actions">
+                <button class="btn-secondary" onclick="tv_closeReturnModal()">Batal</button>
+                <button class="btn-primary" onclick="tv_confirmReturn()">Konfirmasi</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="tv_deleteModal">
+            <div class="modal-box">
+                <h3>Hapus Entri</h3>
+                <p class="sub">Masukkan sandi untuk menghapus permanen.</p>
+                <label for="tv_deletePassword">Kata Sandi</label>
+                <input type="password" id="tv_deletePassword" placeholder="••••••••" autocomplete="off" />
+                <p class="modal-error" id="tv_deleteError"></p>
+                <div class="modal-actions">
+                <button class="btn-secondary" onclick="tv_closeDeleteModal()">Batal</button>
+                <button class="btn-danger" onclick="tv_confirmDelete()">Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================================= -->
+    <!-- LOGIKA JAVASCRIPT GLOBAL & MASTER TAB                                                     -->
+    <!-- ========================================================================================= -->
+    <script>
+        function switchMasterApp(appName) {
+            document.getElementById('appContainer-breaktime').classList.add('hidden');
+            document.getElementById('appContainer-tabvault').classList.add('hidden');
+            
+            document.getElementById('mbtn-breaktime').classList.remove('active');
+            document.getElementById('mbtn-tabvault').classList.remove('active');
+
+            if(appName === 'breaktime') {
+                document.getElementById('appContainer-breaktime').classList.remove('hidden');
+                document.getElementById('mbtn-breaktime').classList.add('active');
+            } else {
+                document.getElementById('appContainer-tabvault').classList.remove('hidden');
+                document.getElementById('mbtn-tabvault').classList.add('active');
+                if(typeof tv_loadData === 'function') tv_loadData();
+            }
+        }
+    </script>
+
+
+    <!-- ========================================================================================= -->
+    <!-- LOGIKA JAVASCRIPT: BREAKTIME PRO (SISTEM ISTIRAHAT)                                       -->
+    <!-- ========================================================================================= -->
+    <script>
+        const BT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6sxdi0ymYZlTCWs2tP_At2U5E8GWkLm-2fD2BREXOr8xFCmC0S94Z4QkxTrvrcGF0Pw/exec'; 
+        const BT_STORAGE_KEY = 'DATA_IZIN_KARYAWAN';
+        const BT_MAX_SMT = 4;
+        const BT_MAX_PS = 3;
+        const BT_DAILY_TIME_POOL = 100; 
+        const BT_MAX_SESSION_TIME = 50; 
+        
+        let bt_databaseKaryawan = []; 
+        let bt_currentUser = null;
+        let bt_userQuotaStatus = null; 
+        let bt_activeHeadcounts = { smt: 0, ps: 0 };
+        let bt_pollingInterval = null; 
+
+        function bt_getTodayString() {
+            const d = new Date();
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function bt_isToday(dateStr) {
+            if (!dateStr) return false;
+            if (dateStr === bt_getTodayString()) return true;
+            const today = new Date();
+            if (dateStr === today.toLocaleDateString('id-ID')) return true;
+            const itemDate = new Date(dateStr);
+            if (!isNaN(itemDate.getTime())) {
+                return itemDate.getDate() === today.getDate() &&
+                       itemDate.getMonth() === today.getMonth() &&
+                       itemDate.getFullYear() === today.getFullYear();
+            }
+            return false;
+        }
+
+        function bt_formatTimeDisplay(timeStr) {
+            if (!timeStr || timeStr === '-') return '-';
+            const match = String(timeStr).match(/\b\d{2}:\d{2}\b/);
+            return match ? match[0] : timeStr;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            bt_fetchDatabase();
+        });
+
+        async function bt_fetchDatabase() {
+            const btn = document.getElementById('bt_btnLoginBtn');
+            try {
+                if (!BT_SCRIPT_URL || BT_SCRIPT_URL === 'MASUKKAN_URL_GOOGLE_SCRIPT_ANDA_DISINI') {
+                    throw new Error("URL Script belum dikonfigurasi.");
+                }
+                const response = await fetch(BT_SCRIPT_URL);
+                const data = await response.json();
+                if (data.error) throw new Error(data.error);
+                if (data.karyawan && data.karyawan.length > 0) bt_databaseKaryawan = data.karyawan; 
+                if (data.riwayat) {
+                    localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(data.riwayat.reverse()));
+                }
+                bt_setupLoginDropdowns(false);
+            } catch (error) {
+                console.warn("BreakTime - Mode Lokal Aktif:", error.message);
+                bt_setupLoginDropdowns(true);
+            }
+        }
+
+        async function bt_refreshData(isSilent = false) {
+            const btn = document.getElementById('bt_btnRefresh');
+            let originalHTML = "";
+            if (!isSilent && btn) {
+                originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Sinkronisasi...';
+                btn.disabled = true;
+            }
+            try {
+                const response = await fetch(BT_SCRIPT_URL);
+                const data = await response.json();
+                if (data.riwayat) {
+                    localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(data.riwayat.reverse()));
+                    const oldStatus = bt_userQuotaStatus;
+                    bt_updateHeadcounts();
+                    
+                    if(bt_currentUser) {
+                        bt_userQuotaStatus = bt_getEmployeeStatus(bt_currentUser.nik);
+                        
+                        const wasPendingReturn = oldStatus && oldStatus.isPendingReturn;
+                        const wasPendingApprove = oldStatus && oldStatus.isPendingOrActive && !oldStatus.activeItemData && !oldStatus.isPendingReturn;
+                        
+                        const isNowActive = !!bt_userQuotaStatus.activeItemData && !bt_userQuotaStatus.isPendingReturn;
+                        const isNowPendingReturn = bt_userQuotaStatus.isPendingReturn;
+                        const isNowNormal = !bt_userQuotaStatus.isPendingOrActive && !bt_userQuotaStatus.activeItemData && !bt_userQuotaStatus.isPendingReturn;
+
+                        if (wasPendingApprove && isNowActive) {
+                            bt_showNotification("Hore! Izin Anda disetujui PS/MGR.");
+                            bt_checkQuotaAndUpdateUI(); 
+                        } 
+                        else if (wasPendingApprove && isNowNormal) {
+                            bt_showNotification("Pengajuan izin Anda ditolak/dibatalkan.");
+                            bt_checkQuotaAndUpdateUI(); 
+                        }
+                        else if (wasPendingReturn && isNowNormal) {
+                            bt_showNotification("Kepulangan Anda telah diverifikasi! Status Selesai.");
+                            bt_checkQuotaAndUpdateUI();
+                        }
+                        else if (wasPendingReturn && isNowActive) {
+                            bt_showNotification("Verifikasi ditolak. Anda masih tercatat Aktif Istirahat.");
+                            bt_checkQuotaAndUpdateUI();
+                        }
+                        else {
+                            if(!isSilent) bt_checkQuotaAndUpdateUI(); 
+                        }
+                    }
+                    bt_renderTable();
+                }
+            } catch(e) {
+                if(!isSilent) bt_showNotification('Gagal menyinkronkan data dari cloud.');
+            } finally {
+                if (!isSilent && btn) {
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                }
+            }
+        }
+
+        function bt_startStatusPolling() {
+            if (!bt_pollingInterval) bt_pollingInterval = setInterval(() => bt_refreshData(true), 7000); 
+        }
+
+        function bt_stopStatusPolling() {
+            if (bt_pollingInterval) {
+                clearInterval(bt_pollingInterval);
+                bt_pollingInterval = null;
+            }
+        }
+
+        function bt_setupLoginDropdowns(isLocalMode) {
+            const roleSelect = document.getElementById('bt_loginRole');
+            const nameSelect = document.getElementById('bt_loginSelect');
+            const btn = document.getElementById('bt_btnLoginBtn');
+
+            roleSelect.innerHTML = `
+                <option value="">-- Pilih Otoritas ${isLocalMode ? '(Local)' : ''} --</option>
+                <option value="MGR">Manager (MGR)</option>
+                <option value="PS">Supervisor (PS)</option>
+                <option value="SMT">Sales (SMT)</option>
+            `;
+            roleSelect.disabled = false;
+            btn.disabled = false;
+            btn.textContent = 'Masuk Portal →';
+
+            roleSelect.addEventListener('change', function(e) {
+                const selectedRole = e.target.value;
+                nameSelect.innerHTML = '<option value="">-- Pilih Nama Karyawan --</option>';
+
+                if (selectedRole) {
+                    const filteredUsers = bt_databaseKaryawan
+                        .filter(k => k.role === selectedRole)
+                        .sort((a, b) => a.nama.localeCompare(b.nama)); 
+
+                    if (filteredUsers.length === 0) {
+                        nameSelect.innerHTML = '<option value="">-- Tidak ada karyawan --</option>';
+                        nameSelect.disabled = true;
+                        return;
+                    }
+
+                    filteredUsers.forEach(k => {
+                        const opt = document.createElement('option');
+                        opt.value = k.nik;
+                        opt.textContent = k.nama;
+                        nameSelect.appendChild(opt);
+                    });
+                    nameSelect.disabled = false;
+                } else {
+                    nameSelect.innerHTML = '<option value="">-- Pilih Otoritas Dulu --</option>';
+                    nameSelect.disabled = true;
+                }
+            });
+
+            bt_checkSession();
+        }
+
+        document.getElementById('bt_loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nik = document.getElementById('bt_loginSelect').value;
+            const pin = document.getElementById('bt_loginPin').value;
+            if(!nik) return alert('Pilih nama karyawan!');
+
+            const user = bt_databaseKaryawan.find(k => k.nik === nik);
+            if (user && user.pin === String(pin)) {
+                localStorage.setItem('bt_currentUser', JSON.stringify(user));
+                document.getElementById('bt_loginForm').reset();
+                document.getElementById('bt_loginSelect').innerHTML = '<option value="">-- Pilih Otoritas Dulu --</option>';
+                document.getElementById('bt_loginSelect').disabled = true;
+                bt_checkSession();
+            } else {
+                alert('PIN Salah!');
+            }
+        });
+
+        function bt_checkSession() {
+            const session = localStorage.getItem('bt_currentUser');
+            if (session) {
+                bt_currentUser = JSON.parse(session);
+                const stillExists = bt_databaseKaryawan.find(k => k.nik === bt_currentUser.nik);
+                if(bt_databaseKaryawan.length > 0 && !stillExists) {
+                    bt_logout(); return;
+                }
+                document.getElementById('bt_loginView').classList.add('hidden');
+                document.getElementById('bt_appView').classList.remove('hidden');
+                
+                document.getElementById('bt_navUserName').textContent = bt_currentUser.nama;
+                
+                let roleText = 'Sales (SMT)';
+                if(bt_currentUser.role === 'PS') roleText = 'Supervisor (PS)';
+                if(bt_currentUser.role === 'MGR') roleText = 'Manager (MGR)';
+                document.getElementById('bt_navUserRole').textContent = roleText;
+                
+                document.getElementById('bt_formNama').value = bt_currentUser.nama;
+                document.getElementById('bt_formNikDept').value = `${bt_currentUser.nik} | ${bt_currentUser.departemen}`;
+                
+                bt_updateHeadcounts();
+                bt_checkQuotaAndUpdateUI();
+                bt_renderTable();
+            } else {
+                document.getElementById('bt_loginView').classList.remove('hidden');
+                document.getElementById('bt_appView').classList.add('hidden');
+            }
+        }
+
+        function bt_logout() {
+            bt_stopStatusPolling(); 
+            localStorage.removeItem('bt_currentUser');
+            bt_currentUser = null;
+            bt_checkSession();
+        }
+
+        function bt_updateHeadcounts() {
+            const dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            let smt = 0; let ps = 0;
+            
+            dataIzin.forEach(item => {
+                if(bt_isToday(item.tanggal) && (item.status === 'Aktif (Sedang Istirahat)' || item.status === 'Menunggu Verifikasi Kembali')) {
+                    if(item.role === 'SMT') smt++;
+                    if(item.role === 'PS') ps++;
+                }
+            });
+
+            bt_activeHeadcounts = { smt, ps };
+            document.getElementById('bt_headcountSMT').textContent = `${smt}/${BT_MAX_SMT}`;
+            document.getElementById('bt_headcountPS').textContent = `${ps}/${BT_MAX_PS}`;
+            
+            document.getElementById('bt_headcountSMT').style.color = (smt >= BT_MAX_SMT) ? 'var(--danger)' : 'var(--gold)';
+            document.getElementById('bt_headcountPS').style.color = (ps >= BT_MAX_PS) ? 'var(--danger)' : 'var(--copper)';
+        }
+
+        function bt_getEmployeeStatus(nik) {
+            const dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            const historyToday = dataIzin.filter(item => item.nik === nik && bt_isToday(item.tanggal) && item.status !== 'Dibatalkan');
+            
+            let isPendingOrActive = false;
+            let isPendingReturn = false;
+            let totalUsedTime = 0;
+            let breakCount = 0;
+            let activeItemData = null;
+
+            historyToday.forEach(item => {
+                if(['Aktif (Sedang Istirahat)'].includes(item.status)) {
+                    isPendingOrActive = true;
+                    activeItemData = item;
+                } else if (['Menunggu Persetujuan PS', 'Menunggu Persetujuan MGR'].includes(item.status)) {
+                    isPendingOrActive = true;
+                } else if (item.status === 'Menunggu Verifikasi Kembali') {
+                    isPendingOrActive = true;
+                    isPendingReturn = true;
+                    activeItemData = item; 
+                } else if (item.status.includes('Selesai')) {
+                    totalUsedTime += (item.durasiAktual || 0);
+                    breakCount++;
+                }
+            });
+
+            let sisaWaktuTotal = BT_DAILY_TIME_POOL - totalUsedTime;
+            if(sisaWaktuTotal < 0) sisaWaktuTotal = 0; 
+            let jatahSesiIni = Math.min(BT_MAX_SESSION_TIME, sisaWaktuTotal);
+
+            return { sisaWaktuTotal, jatahSesiIni, isPendingOrActive, activeItemData, totalUsedTime, breakCount, isPendingReturn };
+        }
+
+        function bt_toggleDaruratMode() {
+            const isDarurat = document.getElementById('bt_isDarurat').checked;
+            const inputs = document.getElementById('bt_daruratInputs');
+            const inputWaktu = document.getElementById('bt_waktuDarurat');
+            
+            if(isDarurat) {
+                inputs.classList.remove('hidden');
+                inputWaktu.setAttribute('required', 'true');
+            } else {
+                inputs.classList.add('hidden');
+                inputWaktu.removeAttribute('required');
+                inputWaktu.value = '';
+            }
+            bt_checkQuotaAndUpdateUI();
+        }
+
+        function bt_checkQuotaAndUpdateUI() {
+            if(!bt_currentUser) return;
+            const panel = document.getElementById('bt_statusQuotaPanel');
+            const formIzin = document.getElementById('bt_formIzin');
+            const btnSubmit = document.getElementById('bt_btnSubmit');
+            const headerCaps = document.getElementById('bt_capacityHeaders');
+            const isDarurat = document.getElementById('bt_isDarurat').checked;
+            
+            bt_userQuotaStatus = bt_getEmployeeStatus(bt_currentUser.nik); 
+            panel.classList.remove('hidden');
+            formIzin.classList.remove('hidden'); 
+            headerCaps.classList.remove('hidden');
+            btnSubmit.disabled = true;
+
+            // TAMPILAN 1: TIMER BERJALAN ATAU PENDING RETURN
+            if(bt_userQuotaStatus.activeItemData) {
+                bt_startStatusPolling(); 
+                formIzin.classList.add('hidden'); 
+                headerCaps.classList.add('hidden'); 
+                
+                let actionBtnHTML = '';
+                let titleText = "Masa Istirahat Berjalan";
+                let timerStyle = "";
+
+                if (bt_userQuotaStatus.isPendingReturn) {
+                    titleText = "Menunggu Verifikasi PS";
+                    timerStyle = "color: var(--purple-soft); opacity: 0.8;";
+                    actionBtnHTML = `
+                        <div style="margin-top: 30px; background: var(--purple-soft); padding: 14px; border-radius: 10px; color: var(--purple); font-weight: 600; border: 1px solid rgba(142,68,173,0.3);">
+                            <i class="fa-solid fa-spinner fa-spin mr-2"></i> Laporan diterima. Menunggu PS menyetujui.<br/>
+                            <span style="font-size: 11px; margin-top: 6px; display: block;">*Jam akan terus berdetak hingga diverifikasi.</span>
+                        </div>`;
+                } else {
+                    actionBtnHTML = `<div style="margin-top: 30px;">
+                        <button onclick="bt_aksiReturn('${bt_userQuotaStatus.activeItemData.id}')" class="btn-danger" style="padding: 16px 30px; font-size: 16px; border-radius: 40px; box-shadow: 0 10px 20px rgba(192,57,43,0.3);">
+                            <i class="fa-solid fa-bell mr-2"></i> Lapor Selesai Istirahat
+                        </button>
+                    </div>`;
+                }
+
+                panel.className = "mb-4 timer-box relative";
+                panel.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 20px; align-items:center;">
+                        <span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft); font-weight:700;">
+                            <i class="fa-solid fa-person-walking-luggage mr-1"></i> Status Anda
+                        </span>
+                        <button onclick="bt_refreshData(false)" style="background: rgba(255,255,255,0.1); border:none; color:white; padding: 6px 12px; border-radius: 20px; font-size: 11px; cursor:pointer;">
+                            <i class="fa-solid fa-arrows-rotate"></i> Segarkan
+                        </button>
+                    </div>
+                    <h2 style="font-family:'Playfair Display', serif; font-size: 28px; margin: 0 0 10px;">${titleText}</h2>
+                    
+                    <div style="background: rgba(0,0,0,0.3); border-radius: 14px; padding: 20px; margin: 20px auto; max-width: 400px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                        <p style="font-size: 11px; color: var(--muted); letter-spacing: 1px; margin:0 0 10px; text-transform:uppercase;">Durasi Berjalan</p>
+                        <div class="live-timer" data-timestamp="${bt_userQuotaStatus.activeItemData.timestampMulai}" style="${timerStyle}">00<span class="blink">:</span>00</div>
+                    </div>
+                    
+                    <div style="display:flex; justify-content:center; gap: 10px; flex-wrap: wrap;">
+                        <div style="background: rgba(59,130,196,0.2); padding: 8px 16px; border-radius: 30px; font-size: 13px;">
+                            <i class="fa-regular fa-clock mr-1 text-blue-300"></i> Mulai: <strong>${bt_formatTimeDisplay(bt_userQuotaStatus.activeItemData.jamMulai)}</strong>
+                        </div>
+                        <div style="background: rgba(192,57,43,0.2); padding: 8px 16px; border-radius: 30px; font-size: 13px;">
+                            <i class="fa-solid fa-hourglass-end mr-1 text-red-300"></i> Batas: <strong>${bt_formatTimeDisplay(bt_userQuotaStatus.activeItemData.batasKembali)}</strong>
+                        </div>
+                    </div>
+                    ${actionBtnHTML}
+                `;
+                return;
+            }
+
+            // TAMPILAN 2: PENDING APPROVAL AWAL
+            if(bt_userQuotaStatus.isPendingOrActive) {
+                bt_startStatusPolling(); 
+                panel.className = "mb-4 p-8 rounded-2xl transition-all text-center";
+                panel.style.background = "var(--copper-soft)";
+                panel.style.border = "1px solid rgba(192,122,62,0.3)";
+                panel.innerHTML = `
+                    <i class="fa-solid fa-hourglass-half text-5xl mb-4 block spin-slow" style="color: var(--copper);"></i>
+                    <span style="color: var(--copper); font-size: 22px; font-weight: bold; display: block; margin-bottom: 8px;">Pengajuan Diproses</span>
+                    <p style="color: rgba(192,122,62,0.8); margin-bottom: 24px;">Menunggu Supervisor (PS) menyetujui. Layar akan beralih otomatis.</p>
+                    <button type="button" onclick="bt_refreshData(false)" class="btn-secondary" style="border-color: var(--copper); color: var(--copper);">
+                        <i class="fa-solid fa-arrows-rotate mr-2"></i> Cek Manual
+                    </button>
+                `;
+                formIzin.classList.add('hidden'); 
+                return;
+            }
+
+            // TAMPILAN 3: NORMAL
+            bt_stopStatusPolling(); 
+            panel.innerHTML = "";
+            panel.classList.add('hidden');
+
+            if(bt_currentUser.role === 'MGR') {
+                document.getElementById('bt_statusQuotaPanel').innerHTML = `<span style="color:var(--gold); font-weight:700;">Mode Manager: Akses Penuh.</span>`;
+                document.getElementById('bt_statusQuotaPanel').classList.remove('hidden');
+                btnSubmit.disabled = false;
+                return;
+            }
+
+            if(isDarurat) {
+                document.getElementById('bt_statusQuotaPanel').innerHTML = `<span style="color:var(--danger); font-weight:700;"><i class="fa-solid fa-triangle-exclamation"></i> Mode Darurat Aktif! Mengabaikan kuota harian.</span>`;
+                document.getElementById('bt_statusQuotaPanel').classList.remove('hidden');
+                btnSubmit.disabled = false;
+                return;
+            }
+
+            let isKapasitasPenuh = false;
+            if(bt_currentUser.role === 'SMT' && bt_activeHeadcounts.smt >= BT_MAX_SMT) isKapasitasPenuh = true;
+            if(bt_currentUser.role === 'PS' && bt_activeHeadcounts.ps >= BT_MAX_PS) isKapasitasPenuh = true;
+
+            if(isKapasitasPenuh) {
+                document.getElementById('bt_statusQuotaPanel').innerHTML = `<span style="color:var(--danger); font-weight:700;"><i class="fa-solid fa-ban"></i> Slot Ruangan Penuh! Tunggu rekan selesai.</span>`;
+                document.getElementById('bt_statusQuotaPanel').classList.remove('hidden');
+                return;
+            }
+            
+            if(bt_userQuotaStatus.sisaWaktuTotal <= 0) {
+                document.getElementById('bt_statusQuotaPanel').innerHTML = `<span style="color:var(--danger); font-weight:700;"><i class="fa-solid fa-ban"></i> Saldo 100 Menit Habis!</span>`;
+                document.getElementById('bt_statusQuotaPanel').classList.remove('hidden');
+                return;
+            }
+
+            let infoWaktuText = `<div style="font-size:13px; color:var(--muted); margin-top:4px;">Saldo: <b>${bt_userQuotaStatus.sisaWaktuTotal}m</b> | Jatah Sesi: <b>${bt_userQuotaStatus.jatahSesiIni}m</b></div>`;
+            document.getElementById('bt_statusQuotaPanel').innerHTML = `
+                <div style="display:flex; align-items:start; gap:12px;">
+                    <i class="fa-solid fa-circle-check text-2xl" style="color:var(--sage); margin-top:2px;"></i>
+                    <div>
+                        <div style="font-weight:700; color:var(--cream);">Status: Siap Mengajukan</div>
+                        ${infoWaktuText}
+                    </div>
+                </div>`;
+            document.getElementById('bt_statusQuotaPanel').classList.remove('hidden');
+            btnSubmit.disabled = false;
+        }
+
+        function bt_getCurrentTimeStr() {
+            const now = new Date();
+            return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        }
+
+        function bt_calculateDeadline(startTimeStr, jatahMenit) {
+            const [hours, minutes] = startTimeStr.split(':').map(Number);
+            const date = new Date();
+            date.setHours(hours); date.setMinutes(minutes + parseInt(jatahMenit));
+            return String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+        }
+
+        function bt_calculateDurationInMinutes(start, end) {
+            start = bt_formatTimeDisplay(start);
+            end = bt_formatTimeDisplay(end);
+            const d1 = new Date(`01/01/2000 ${start}`);
+            let d2 = new Date(`01/01/2000 ${end}`);
+            if (d2 < d1) d2 = new Date(`01/02/2000 ${end}`); 
+            return Math.round((d2.getTime() - d1.getTime()) / 60000);
+        }
+
+        document.getElementById('bt_formIzin').addEventListener('submit', function(e) {
+            e.preventDefault();
+            bt_updateHeadcounts();
+            bt_checkQuotaAndUpdateUI();
+            
+            const btnSubmit = document.getElementById('bt_btnSubmit');
+            if(btnSubmit.disabled) return;
+
+            const isDarurat = document.getElementById('bt_isDarurat').checked;
+            let statusTujuan = isDarurat ? 'Menunggu Persetujuan MGR' : 'Menunggu Persetujuan PS';
+            let durasiFinal = bt_userQuotaStatus.jatahSesiIni;
+
+            if(isDarurat) {
+                const inputWaktu = document.getElementById('bt_waktuDarurat').value;
+                if(inputWaktu) durasiFinal = parseInt(inputWaktu);
+            }
+
+            if(bt_currentUser.role === 'MGR') {
+                statusTujuan = 'Aktif (Sedang Istirahat)';
+                durasiFinal = BT_MAX_SESSION_TIME; 
+            }
+
+            const dataBaru = {
+                id: Date.now().toString(),
+                tanggal: bt_getTodayString(), 
+                nik: bt_currentUser.nik,
+                nama: bt_currentUser.nama,
+                role: bt_currentUser.role, 
+                departemen: bt_currentUser.departemen,
+                alasan: document.getElementById('bt_alasan').value,
+                jamMulai: bt_currentUser.role === 'MGR' ? bt_getCurrentTimeStr() : '-',
+                batasKembali: bt_currentUser.role === 'MGR' ? bt_calculateDeadline(bt_getCurrentTimeStr(), durasiFinal) : '-',
+                timestampMulai: bt_currentUser.role === 'MGR' ? Date.now() : null,
+                jatahWaktu: durasiFinal, 
+                isDarurat: isDarurat,
+                jamKembali: null,
+                durasiAktual: null,
+                kelebihanWaktu: 0, 
+                status: statusTujuan,
+                actionBy: "-" 
+            };
+
+            let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            dataIzin.unshift(dataBaru);
+            localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(dataIzin));
+            bt_sendToGoogleSheets(dataBaru);
+
+            document.getElementById('bt_formIzin').reset();
+            document.getElementById('bt_isDarurat').checked = false;
+            bt_toggleDaruratMode();
+            
+            if(bt_currentUser.role === 'MGR') bt_showNotification(`Izin Anda otomatis aktif.`);
+            else bt_showNotification(`Berhasil diajukan. Menunggu persetujuan.`);
+            
+            bt_updateHeadcounts();
+            bt_checkQuotaAndUpdateUI(); 
+        });
+
+        function bt_aksiApprove(id, allowedRole) {
+            if(bt_currentUser.role !== allowedRole) return;
+            let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            const index = dataIzin.findIndex(item => item.id === id);
+            if (index !== -1) {
+                const item = dataIzin[index];
+                if(item.nik === bt_currentUser.nik) {
+                    bt_showNotification("Akses ditolak! Anda tidak bisa menyetujui izin Anda sendiri.", "error"); return;
+                }
+                bt_updateHeadcounts();
+                if(!item.isDarurat) {
+                    if(item.role === 'SMT' && bt_activeHeadcounts.smt >= BT_MAX_SMT) {
+                        bt_showNotification("Gagal! Slot SMT saat ini sudah penuh (4/4)!", "error"); return;
+                    }
+                    if(item.role === 'PS' && bt_activeHeadcounts.ps >= BT_MAX_PS) {
+                        bt_showNotification("Gagal! Slot PS saat ini sudah penuh (3/3)!", "error"); return;
+                    }
+                }
+                const jamMulai = bt_getCurrentTimeStr();
+                const batas = bt_calculateDeadline(jamMulai, item.jatahWaktu);
+
+                item.status = 'Aktif (Sedang Istirahat)';
+                item.jamMulai = jamMulai;
+                item.batasKembali = batas;
+                item.timestampMulai = Date.now(); 
+                item.actionBy = bt_currentUser.nama;
+
+                localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(dataIzin));
+                bt_updateHeadcounts();
+                bt_renderTable();
+                bt_sendToGoogleSheets(item);
+                bt_showNotification(`Disetujui! Timer ${item.nama} mulai berjalan.`);
+            }
+        }
+
+        function bt_aksiCancel(id, allowedRole) {
+            if(bt_currentUser.role !== allowedRole && bt_currentUser.role !== 'MGR') return;
+            if(!confirm('Anda yakin ingin membatalkan request ini?')) return;
+
+            let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            const index = dataIzin.findIndex(item => item.id === id);
+            if (index !== -1) {
+                const item = dataIzin[index];
+                if(item.nik === bt_currentUser.nik && bt_currentUser.role !== 'MGR') {
+                    bt_showNotification("Akses ditolak! Pembatalan harus dilakukan pihak lain.", "error"); return;
+                }
+                item.status = 'Dibatalkan';
+                item.actionBy = bt_currentUser.nama;
+
+                localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(dataIzin));
+                bt_updateHeadcounts();
+                bt_renderTable();
+                if(item.nik === bt_currentUser.nik) bt_checkQuotaAndUpdateUI(); 
+                bt_sendToGoogleSheets(item);
+                bt_showNotification(`Request dibatalkan.`);
+            }
+        }
+
+        function bt_aksiReturn(id) {
+            let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            const index = dataIzin.findIndex(item => item.id === id);
+            if (index !== -1) {
+                const item = dataIzin[index];
+                
+                if(bt_currentUser.role === 'MGR') {
+                    const jamKembaliReal = bt_getCurrentTimeStr();
+                    const durasiAktual = bt_calculateDurationInMinutes(item.jamMulai, jamKembaliReal);
+                    let kelebihan = durasiAktual - item.jatahWaktu;
+                    if(kelebihan < 0) kelebihan = 0; 
+
+                    item.jamKembali = jamKembaliReal;
+                    item.durasiAktual = durasiAktual;
+                    item.kelebihanWaktu = kelebihan;
+                    item.status = kelebihan > 0 ? 'Selesai (Terlambat)' : 'Selesai (Tepat Waktu)';
+                    item.actionBy = bt_currentUser.nama;
+                    bt_showNotification(kelebihan > 0 ? `Tercatat! Terlambat ${kelebihan} menit.` : `Ditutup. Saldo terpotong ${durasiAktual}m.`);
+                } else {
+                    item.status = 'Menunggu Verifikasi Kembali';
+                    item.actionBy = "-";
+                    bt_showNotification(`Laporan diterima. Menunggu verifikasi PS.`);
+                }
+
+                localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(dataIzin));
+                bt_updateHeadcounts();
+                bt_renderTable();
+                
+                if(item.nik === bt_currentUser.nik) {
+                    bt_checkQuotaAndUpdateUI();
+                }
+                bt_sendToGoogleSheets(item);
+            }
+        }
+
+        function bt_aksiApproveReturn(id) {
+            if(bt_currentUser.role === 'SMT') return;
+            let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            const index = dataIzin.findIndex(item => item.id === id);
+            
+            if (index !== -1) {
+                const item = dataIzin[index];
+                if(item.nik === bt_currentUser.nik && bt_currentUser.role !== 'MGR') {
+                    bt_showNotification("Akses ditolak! Minta PS lain untuk verifikasi.", "error"); return;
+                }
+
+                const jamKembaliReal = bt_getCurrentTimeStr();
+                const durasiAktual = bt_calculateDurationInMinutes(item.jamMulai, jamKembaliReal);
+                let kelebihan = durasiAktual - item.jatahWaktu;
+                if(kelebihan < 0) kelebihan = 0; 
+
+                item.jamKembali = jamKembaliReal;
+                item.durasiAktual = durasiAktual;
+                item.kelebihanWaktu = kelebihan;
+                item.status = kelebihan > 0 ? 'Selesai (Terlambat)' : 'Selesai (Tepat Waktu)';
+                item.actionBy = bt_currentUser.nama;
+
+                localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(dataIzin));
+                bt_updateHeadcounts();
+                bt_renderTable();
+                bt_sendToGoogleSheets(item);
+                bt_showNotification(`Kepulangan diverifikasi. Waktu dihentikan.`);
+            }
+        }
+
+        function bt_aksiRejectReturn(id) {
+            if(bt_currentUser.role === 'SMT') return;
+            if(!confirm('Tolak kepulangan ini dan biarkan jam istirahatnya terus berjalan?')) return;
+            
+            let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            const index = dataIzin.findIndex(item => item.id === id);
+            
+            if (index !== -1) {
+                const item = dataIzin[index];
+                if(item.nik === bt_currentUser.nik && bt_currentUser.role !== 'MGR') {
+                    bt_showNotification("Akses ditolak!", "error"); return;
+                }
+                
+                item.status = 'Aktif (Sedang Istirahat)';
+                item.jamKembali = null;
+                item.durasiAktual = null;
+                item.kelebihanWaktu = 0;
+                item.actionBy = bt_currentUser.nama;
+
+                localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(dataIzin));
+                bt_updateHeadcounts();
+                bt_renderTable();
+                bt_sendToGoogleSheets(item);
+                bt_showNotification(`Verifikasi ditolak. ${item.nama} kembali Aktif.`, 'error');
+            }
+        }
+
+        function bt_renderTable() {
+            if(!bt_currentUser) return;
+            const tableBody = document.getElementById('bt_tableBody');
+            const emptyState = document.getElementById('bt_emptyState');
+            let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            
+            dataIzin = dataIzin.filter(i => bt_isToday(i.tanggal));
+            tableBody.innerHTML = ''; 
+
+            if (dataIzin.length === 0) {
+                emptyState.classList.remove('hidden');
+                tableBody.parentElement.parentElement.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                tableBody.parentElement.parentElement.classList.remove('hidden');
+
+                dataIzin.forEach(item => {
+                    let auditText = '';
+                    if(item.actionBy && item.actionBy !== "-") {
+                        let labelAksi = "";
+                        if(item.status === 'Dibatalkan') labelAksi = "Dibatalkan";
+                        else if(item.status.includes('Selesai')) labelAksi = "Ditutup";
+                        else if(item.status === 'Aktif (Sedang Istirahat)') labelAksi = "Disetujui";
+                        else if(item.status === 'Menunggu Verifikasi Kembali' && item.actionBy !== "-") labelAksi = "Ditolak verifikasi";
+                        
+                        auditText = `<div style="font-size: 11px; color: var(--muted); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border);">
+                                        <i class="fa-solid fa-user-shield"></i> ${labelAksi} oleh: <b>${item.actionBy}</b>
+                                     </div>`;
+                    }
+
+                    let statusHTML = '';
+                    if(item.status === 'Menunggu Persetujuan PS') {
+                        statusHTML = `<span class="stamp dipinjam" style="background:var(--copper-soft); color:var(--copper);"><i class="fa-solid fa-hourglass-half mr-1"></i> Menunggu PS</span>`;
+                    } else if(item.status === 'Menunggu Persetujuan MGR') {
+                        statusHTML = `<span class="stamp dipinjam" style="background:var(--danger-soft); color:var(--danger);"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Menunggu MGR</span>`;
+                    } else if (item.status === 'Aktif (Sedang Istirahat)') {
+                        let timerDisplay = item.timestampMulai ? `<div class="live-timer" data-timestamp="${item.timestampMulai}" style="font-size:16px; margin: 4px 0; color: var(--gold); background: var(--panel-2); padding: 2px 8px; border-radius: 4px; display:inline-block; border: 1px solid var(--border);">--:--</div>` : '';
+                        statusHTML = `
+                            <span class="stamp dipinjam" style="background:var(--gold-soft); color:var(--cream); border-color: var(--gold);"><i class="fa-solid fa-person-walking mr-1"></i> Sedang Aktif</span><br/>
+                            ${timerDisplay}
+                            <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Mulai: <b>${bt_formatTimeDisplay(item.jamMulai)}</b> | Batas: <b style="color:var(--danger);">${bt_formatTimeDisplay(item.batasKembali)}</b></div>
+                            ${auditText}
+                        `;
+                    } else if (item.status === 'Menunggu Verifikasi Kembali') {
+                        let timerDisplay = item.timestampMulai ? `<div class="live-timer blink" data-timestamp="${item.timestampMulai}" style="font-size:16px; margin: 4px 0; color: var(--purple); background: var(--purple-soft); padding: 2px 8px; border-radius: 4px; display:inline-block; border: 1px solid rgba(142,68,173,0.3);">--:--</div>` : '';
+                        statusHTML = `
+                            <span class="stamp dipinjam" style="background:var(--purple-soft); color:var(--purple); border-color: rgba(142,68,173,0.3);"><i class="fa-solid fa-clipboard-check mr-1"></i> Verifikasi Kepulangan</span><br/>
+                            ${timerDisplay}
+                            <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Lapor jam: <b>${bt_formatTimeDisplay(item.jamKembali)}</b></div>
+                            ${auditText}
+                        `;
+                    } else if (item.status.includes('Selesai')) {
+                        const isLate = item.status === 'Selesai (Terlambat)';
+                        const badgeStyle = isLate ? "background:var(--danger-soft); color:var(--danger);" : "";
+                        const badgeClass = isLate ? "stamp" : "stamp kembali";
+                        statusHTML = `
+                            <span class="${badgeClass}" style="${badgeStyle}">
+                                ${isLate ? `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Terlambat (-${item.kelebihanWaktu}m)` : `<i class="fa-solid fa-check mr-1"></i> Tepat Waktu`}
+                            </span>
+                            <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Kembali: <b>${bt_formatTimeDisplay(item.jamKembali)}</b> (Durasi: ${item.durasiAktual}m)</div>
+                            ${auditText}
+                        `;
+                    } else {
+                        statusHTML = `<span class="stamp batal"><i class="fa-solid fa-ban mr-1"></i> Dibatalkan</span> ${auditText}`;
+                    }
+
+                    if(item.isDarurat) statusHTML += `<div style="margin-top: 4px;"><span style="background:var(--danger); color:#FFF; font-size:9px; padding: 2px 6px; border-radius: 4px; font-weight:bold;">DARURAT (${item.jatahWaktu}m)</span></div>`;
+
+                    // --- OTORITAS TOMBOL TABEL ---
+                    let aksiHTML = '';
+                    if (bt_currentUser.role === 'SMT') {
+                        aksiHTML = `<span style="font-size: 11px; color: var(--muted); font-style: italic;"><i class="fa-solid fa-lock text-gray-300"></i> Hanya PS/MGR</span>`;
+                    } 
+                    else if (bt_currentUser.role === 'PS') {
+                        if (item.status === 'Menunggu Persetujuan PS') {
+                            if (item.nik !== bt_currentUser.nik) {
+                                aksiHTML = `
+                                    <div style="display:flex; gap:6px; justify-content:flex-end;">
+                                        <button onclick="bt_aksiApprove('${item.id}', 'PS')" class="btn-primary" style="padding: 6px 12px; font-size: 11px;"><i class="fa-solid fa-check"></i> Setuju</button>
+                                        <button onclick="bt_aksiCancel('${item.id}', 'PS')" class="btn-danger" style="padding: 6px 12px; font-size: 11px;"><i class="fa-solid fa-xmark"></i> Tolak</button>
+                                    </div>`;
+                            } else aksiHTML = `<span style="font-size: 11px; color: var(--copper); font-weight:600;"><i class="fa-solid fa-hand mr-1"></i> Tunggu Verifikasi PS Lain</span>`;
+                        } 
+                        else if (item.status === 'Aktif (Sedang Istirahat)') {
+                            if (item.nik !== bt_currentUser.nik) {
+                                aksiHTML = `<button onclick="bt_aksiApproveReturn('${item.id}')" class="btn-secondary" style="padding: 6px 12px; font-size: 11px; color: var(--sage); border-color: var(--sage);"><i class="fa-solid fa-stopwatch mr-1"></i> Force Close</button>`;
+                            } else aksiHTML = `<span style="font-size: 11px; color: var(--gold); font-weight:600;"><i class="fa-solid fa-hand mr-1"></i> Buka Panel Pribadi</span>`;
+                        }
+                        else if (item.status === 'Menunggu Verifikasi Kembali') {
+                            if (item.nik !== bt_currentUser.nik) {
+                                aksiHTML = `
+                                    <div style="display:flex; gap:6px; justify-content:flex-end;">
+                                        <button onclick="bt_aksiApproveReturn('${item.id}')" class="btn-primary" style="padding: 6px 12px; font-size: 11px; background: var(--sage);"><i class="fa-solid fa-check-double mr-1"></i> Sahkan</button>
+                                        <button onclick="bt_aksiRejectReturn('${item.id}')" class="btn-danger" style="padding: 6px 12px; font-size: 11px;" title="Tolak & Lanjut Istirahat"><i class="fa-solid fa-rotate-left"></i></button>
+                                    </div>`;
+                            } else aksiHTML = `<span style="font-size: 11px; color: var(--purple); font-weight:600;"><i class="fa-solid fa-hand mr-1"></i> Tunggu Verifikasi PS Lain</span>`;
+                        }
+                        else if (item.status === 'Menunggu Persetujuan MGR') {
+                             aksiHTML = `<span style="font-size: 11px; color: var(--danger); font-style: italic;"><i class="fa-solid fa-lock mr-1"></i> Otoritas MGR</span>`;
+                        }
+                    }
+                    else if (bt_currentUser.role === 'MGR') {
+                        if (item.status === 'Menunggu Persetujuan MGR' || item.status === 'Menunggu Persetujuan PS') {
+                            aksiHTML = `
+                                <div style="display:flex; gap:6px; justify-content:flex-end;">
+                                    <button onclick="bt_aksiApprove('${item.id}', 'MGR')" class="btn-primary" style="padding: 6px 12px; font-size: 11px;"><i class="fa-solid fa-check"></i> Setuju</button>
+                                    <button onclick="bt_aksiCancel('${item.id}', 'MGR')" class="btn-danger" style="padding: 6px 12px; font-size: 11px;"><i class="fa-solid fa-xmark"></i> Tolak</button>
+                                </div>`;
+                        } else if (item.status === 'Aktif (Sedang Istirahat)') {
+                            aksiHTML = `<button onclick="bt_aksiReturn('${item.id}')" class="btn-secondary" style="padding: 6px 12px; font-size: 11px;"><i class="fa-solid fa-stopwatch mr-1"></i> Tutup Paksa</button>`;
+                        } else if (item.status === 'Menunggu Verifikasi Kembali') {
+                            aksiHTML = `
+                                <div style="display:flex; gap:6px; justify-content:flex-end;">
+                                    <button onclick="bt_aksiApproveReturn('${item.id}')" class="btn-primary" style="padding: 6px 12px; font-size: 11px; background: var(--sage);"><i class="fa-solid fa-check-double mr-1"></i> Sahkan</button>
+                                    <button onclick="bt_aksiRejectReturn('${item.id}')" class="btn-danger" style="padding: 6px 12px; font-size: 11px;"><i class="fa-solid fa-rotate-left"></i></button>
+                                </div>`;
+                        }
+                    }
+                    if(aksiHTML === '') aksiHTML = `<span style="font-size: 11px; color: var(--muted); font-style: italic;">Selesai</span>`;
+
+                    const row = `
+                        <tr>
+                            <td data-label="Karyawan">
+                                <div style="font-weight: 700; color: var(--cream); font-size: 14px;">${item.nama}</div>
+                                <div style="font-size: 11px; color: var(--muted); margin-top: 4px;"><span style="color: var(--gold); font-weight:600;">${item.role}</span> | ${item.departemen}</div>
+                            </td>
+                            <td data-label="Status">${statusHTML}</td>
+                            <td data-label="Alasan" style="color: var(--muted); font-weight: 500;">${item.alasan}</td>
+                            <td data-label="Aksi" style="text-align: right;">${aksiHTML}</td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+            }
+        }
+
+        setInterval(() => {
+            const now = Date.now();
+            document.querySelectorAll('.live-timer').forEach(el => {
+                const start = parseInt(el.getAttribute('data-timestamp'));
+                if(!start) return;
+                
+                const diff = Math.floor((now - start) / 1000);
+                if(diff < 0) return;
+                
+                const h = Math.floor(diff / 3600);
+                const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+                const s = String(diff % 60).padStart(2, '0');
+                
+                if (el.classList.contains('text-7xl') || el.classList.contains('text-8xl')) {
+                    if (h > 0) {
+                        el.innerHTML = `${String(h).padStart(2, '0')}<span class="blink">:</span>${m}<span class="blink">:</span>${s}`;
+                        el.style.fontSize = '4rem'; 
+                    } else {
+                        el.innerHTML = `${m}<span class="blink">:</span>${s}`;
+                    }
+                } 
+                else {
+                    if(h > 0) el.innerHTML = `<i class="fa-solid fa-stopwatch mr-1"></i> ${h}j ${m}m ${s}s`;
+                    else el.innerHTML = `<i class="fa-solid fa-stopwatch mr-1"></i> ${m}m ${s}s`;
+                }
+            });
+        }, 1000);
+
+        function bt_sendToGoogleSheets(data) {
+            if(!BT_SCRIPT_URL || BT_SCRIPT_URL === 'MASUKKAN_URL_GOOGLE_SCRIPT_ANDA_DISINI') return;
+            fetch(BT_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(e=>{});
+        }
+
+        function bt_switchTab(tabId) {
+            document.querySelectorAll('.bt-tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.sub-nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('bt_btn-' + tabId.replace('bt_', '')).classList.add('active');
+            
+            if (tabId === 'bt_listTab') { bt_updateHeadcounts(); bt_renderTable(); }
+            else { bt_updateHeadcounts(); bt_checkQuotaAndUpdateUI(); }
+        }
+
+        function bt_showNotification(message, type = 'success') {
+            const notif = document.getElementById('bt_toast');
+            notif.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'} mr-2"></i> ${message}`;
+            notif.classList.add('show');
+            if(type === 'error') {
+                notif.style.borderColor = 'var(--danger)';
+                notif.style.color = 'var(--danger)';
+                notif.style.background = '#FFF';
+            } else {
+                notif.style.borderColor = 'var(--gold)';
+                notif.style.color = 'var(--cream)';
+                notif.style.background = 'var(--panel-2)';
+            }
+            setTimeout(() => notif.classList.remove('show'), 4500);
+        }
+    </script>
+
+
+    <!-- ========================================================================================= -->
+    <!-- LOGIKA JAVASCRIPT: TABVAULT (LEDGER PEMINJAMAN TAB)                                       -->
+    <!-- ========================================================================================= -->
+    <script>
+        const TV_API_URL = 'https://script.google.com/macros/s/AKfycbz89KiyFCn2PPeiU6O-3dqL33UdinYwq7DYnaUbsrxLpZVT-uBB8NIGqhebPNcc4Kiffw/exec';
+
+        const TV_PESERTA = [
+            { nama: "AMEL", foto: "img/AMEL.jpg" }, { nama: "AMIN", foto: "img/AMIN.jpg" }, { nama: "DIVAN", foto: "img/DIVAN.jpg" },
+            { nama: "ERNI", foto: "img/ERNI.jpg" }, { nama: "EVAN", foto: "img/EVAN.jpg" }, { nama: "FADLI", foto: "img/FADLI.jpg" },
+            { nama: "HANA", foto: "img/HANA.jpg" }, { nama: "ICHA", foto: "img/ICHA.jpg" }, { nama: "IRFAN", foto: "img/IRFAN.jpg" },
+            { nama: "ILHAM", foto: "img/ILHAM.jpg" }, { nama: "INDRI", foto: "img/INDRI.jpg" }, { nama: "JEANNET", foto: "img/JEANNET.jpg" },
+            { nama: "KIKI", foto: "img/KIKI.jpg" }, { nama: "MELIN", foto: "img/MELIN.jpg" }, { nama: "MIRNA", foto: "img/MIRNA.jpg" },
+            { nama: "NANDA", foto: "img/NANDA.jpg" }, { nama: "NAYA", foto: "img/NAYA.jpg" }, { nama: "NIA", foto: "img/NIA.jpg" },
+            { nama: "RIDWAN", foto: "img/RIDWAN.jpg" }, { nama: "RIKI", foto: "img/RIKI.jpg" }, { nama: "SABRINA", foto: "img/SABRINA.jpg" },
+            { nama: "WULAN", foto: "img/WULAN.jpg" }, { nama: "YAYA", foto: "img/YAYA.jpg" }, { nama: "YUSUF", foto: "img/YUSUF.jpg" }
+        ];
+
+        const TV_FOTO_BY_NAMA = Object.fromEntries(TV_PESERTA.map(p => [p.nama, p.foto]));
+
+        const TV_DAFTAR_TAB = ['TAB-1','TAB-2','TAB-3','TAB-4','TAB-5','TAB-6','TAB-7','TAB-8','TAB-9','TAB-10','TAB-11','TAB-12','TAB-13','TAB-14','TAB-15','TAB-16','TAB-17','TAB-18','TAB-19','TAB-20','TAB-21','TAB-22','TAB-23','TAB-24','TAB-25'];
+        const TV_DAFTAR_SPV = ['AMIN','ASSYIFA','BILLY','DIVA','ENI','GHINA','HANS','LINDA','LUCKI','OZZY','PRASS','RIZKI','TAKIM','UBAI','WAYUDDIN','ZAHRA','ZAINUL'];
+
+        const tv_tableBody = document.getElementById('tv_tableBody');
+        const tv_toast = document.getElementById('tv_toast');
+        const tv_configBanner = document.getElementById('tv_configBanner');
+        const tv_namaSelect = document.getElementById('tv_nama');
+        const tv_tabSelect = document.getElementById('tv_nomorTab');
+        const tv_submitBtn = document.getElementById('tv_submitBtn');
+        const tv_spvSelect = document.getElementById('tv_spvSelect');
+        const tv_returnModal = document.getElementById('tv_returnModal');
+        const tv_deleteModal = document.getElementById('tv_deleteModal');
+        const tv_deletePasswordInput = document.getElementById('tv_deletePassword');
+        const tv_deleteError = document.getElementById('tv_deleteError');
+        
+        let tv_allData = [];
+        let tv_lastDataHash = "";
+        let tv_pendingReturnId = null;
+        let tv_pendingDeleteId = null;
+
+        if (!TV_API_URL || TV_API_URL.includes('GANTI_DENGAN')) {
+            tv_configBanner.style.display = 'block';
+        }
+
+        function tv_populateSelects(){
+            TV_PESERTA.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.nama; opt.textContent = p.nama;
+                tv_namaSelect.appendChild(opt);
+            });
+            TV_DAFTAR_SPV.forEach(nama => {
+                const opt = document.createElement('option');
+                opt.value = nama; opt.textContent = nama;
+                tv_spvSelect.appendChild(opt);
+            });
+            tv_updateTabOptions([]);
+        }
+        tv_populateSelects();
+
+        function tv_updateTabOptions(data){
+            const previousValue = tv_tabSelect.value;
+            const tabSedangDipinjam = new Set(data.filter(r => !r.kembali).map(r => String(r.nomorTab)));
+            const tabTersedia = TV_DAFTAR_TAB.filter(t => !tabSedangDipinjam.has(t));
+
+            tv_tabSelect.innerHTML = '';
+            const placeholder = document.createElement('option');
+            placeholder.value = ''; placeholder.disabled = true; placeholder.selected = true;
+            placeholder.textContent = tabTersedia.length ? 'Pilih nomor tab…' : 'Semua tab sedang dipinjam';
+            tv_tabSelect.appendChild(placeholder);
+
+            tabTersedia.forEach(tab => {
+                const opt = document.createElement('option');
+                opt.value = tab; opt.textContent = tab;
+                tv_tabSelect.appendChild(opt);
+            });
+
+            if (previousValue && tabTersedia.includes(previousValue)) {
+                tv_tabSelect.value = previousValue;
+            }
+
+            const adaTabTersedia = tabTersedia.length > 0;
+            tv_tabSelect.disabled = !adaTabTersedia;
+            tv_submitBtn.disabled = !adaTabTersedia;
+            tv_submitBtn.textContent = adaTabTersedia ? 'Pinjamkan →' : 'Semua tab dipinjam';
+        }
+
+        function tv_showToast(msg){
+            tv_toast.textContent = msg;
+            tv_toast.classList.add('show');
+            setTimeout(()=> tv_toast.classList.remove('show'), 2600);
+        }
+
+        function tv_fmtDate(iso){
+            if(!iso) return '–';
+            const d = new Date(iso);
+            return d.toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'}) + ' · ' + d.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+        }
+
+        function tv_renderStats(data){
+            const total = data.length;
+            const out = data.filter(r => !r.kembali).length;
+            const inn = total - out;
+            document.getElementById('tv_statTotal').textContent = total;
+            document.getElementById('tv_statOut').textContent = out;
+            document.getElementById('tv_statIn').textContent = inn;
+        }
+
+        function tv_renderTable(data){
+            if(!data.length){
+                tv_tableBody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="glyph">◇</div>Ledger masih kosong.</div></td></tr>`;
+                return;
+            }
+            tv_tableBody.innerHTML = data.map(r => {
+                const foto = TV_FOTO_BY_NAMA[r.nama];
+                const fotoTag = foto ? `<img class="peminjam-foto" src="${foto}" loading="eager" alt="${tv_escapeHtml(r.nama)}" onerror="this.style.display='none'">` : "";      
+                return `
+                <tr>
+                    <td data-label="Nama"><div class="peminjam-cell">${fotoTag}<strong>${tv_escapeHtml(r.nama)}</strong></div></td>
+                    <td data-label="Nomor Tab"><span class="nomor-tab">${tv_escapeHtml(r.nomorTab)}</span></td>
+                    <td data-label="Peminjaman"><span class="tanggal">${tv_fmtDate(r.peminjaman)}</span></td>
+                    <td data-label="Kembali"><span class="tanggal">${r.kembali ? tv_fmtDate(r.kembali) : '—'}</span></td>
+                    <td data-label="SPV Penerima">${r.spv ? tv_escapeHtml(r.spv) : '—'}</td>
+                    <td data-label="Status">
+                    ${r.kembali ? `<span class="stamp kembali">Kembali</span>` : `<span class="stamp dipinjam">Dipinjam</span>`}
+                    </td>
+                    <td data-label="Aksi" style="text-align:right;">
+                    ${!r.kembali ? `<button class="btn-return" onclick="tv_markReturn('${r.id}')">Tandai Kembali</button>` : ''}
+                    <button class="btn-delete" onclick="tv_markDelete('${r.id}')" title="Hapus entri">✕</button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        function tv_escapeHtml(s){
+            return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        async function tv_loadData(){
+            if(document.getElementById('appContainer-tabvault').classList.contains('hidden')) return;
+            try{
+                const res = await fetch(TV_API_URL + '?action=list');
+                const json = await res.json();
+                if(json.success){
+                    const newHash = JSON.stringify(json.data);
+                    if(newHash !== tv_lastDataHash){
+                        tv_lastDataHash = newHash;
+                        tv_allData = json.data;
+                        tv_renderStats(tv_allData);
+                        tv_applyFilters();
+                        tv_updateTabOptions(tv_allData);
+                    }
+                } else {
+                    tv_showToast('Gagal memuat data: ' + json.error);
+                }
+            } catch(err){
+                tv_tableBody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="glyph">⚠</div>Tidak bisa terhubung ke API Tabvault.</div></td></tr>`;
+            }
+        }
+
+        async function tv_postAction(payload){
+            const res = await fetch(TV_API_URL, {
+                method: 'POST',
+                headers: {'Content-Type':'text/plain;charset=utf-8'},
+                body: JSON.stringify(payload)
+            });
+            return res.json();
+        }
+
+        document.getElementById('tv_borrowForm').addEventListener('submit', async (e)=>{
+            e.preventDefault();
+            const nama = tv_namaSelect.value;
+            const nomorTab = tv_tabSelect.value;
+            if(!nama || !nomorTab) return;
+
+            const sudahDipinjam = tv_allData.some(r => !r.kembali && String(r.nomorTab) === nomorTab);
+            if(sudahDipinjam){
+                tv_showToast(`${nomorTab} baru saja dipinjam orang lain.`);
+                await tv_loadData();
+                return;
+            }
+
+            tv_submitBtn.disabled = true; tv_submitBtn.textContent = 'Menyimpan…';
+            try{
+                const json = await tv_postAction({action:'borrow', nama, nomorTab});
+                if(json.success){
+                    tv_showToast(`Tercatat: ${nama} meminjam ${nomorTab}`);
+                    document.getElementById('tv_borrowForm').reset();
+                    await tv_loadData();
+                } else {
+                    tv_showToast('Gagal: ' + json.error);
+                }
+            } catch(err){
+                tv_showToast('Terjadi kesalahan koneksi.');
+            }
+            tv_submitBtn.disabled = false;
+            tv_submitBtn.textContent = 'Pinjamkan →';
+            tv_updateTabOptions(tv_allData);
+        });
+
+        function tv_markReturn(id){
+            tv_pendingReturnId = id;
+            tv_spvSelect.value = '';
+            tv_returnModal.classList.add('show');
+        }
+
+        function tv_closeReturnModal(){
+            tv_returnModal.classList.remove('show');
+            tv_pendingReturnId = null;
+        }
+
+        async function tv_confirmReturn(){
+            const spv = tv_spvSelect.value;
+            if(!spv) return tv_showToast('Pilih SPV terlebih dahulu.');
+            try{
+                const json = await tv_postAction({action:'return', id: tv_pendingReturnId, spv});
+                if(json.success){
+                    tv_showToast('Ditandai kembali, diterima oleh ' + spv);
+                    tv_closeReturnModal();
+                    tv_loadData();
+                } else {
+                    tv_showToast('Gagal: ' + json.error);
+                }
+            } catch(err){ tv_showToast('Terjadi kesalahan koneksi.'); }
+        }
+
+        tv_returnModal.addEventListener('click', (e)=>{ if(e.target === tv_returnModal) tv_closeReturnModal(); });
+
+        function tv_markDelete(id){
+            tv_pendingDeleteId = id;
+            tv_deletePasswordInput.value = '';
+            tv_deleteError.textContent = '';
+            tv_deleteModal.classList.add('show');
+            setTimeout(()=> tv_deletePasswordInput.focus(), 50);
+        }
+
+        function tv_closeDeleteModal(){
+            tv_deleteModal.classList.remove('show');
+            tv_pendingDeleteId = null;
+        }
+
+        async function tv_confirmDelete(){
+            const password = tv_deletePasswordInput.value;
+            if(!password) return tv_deleteError.textContent = 'Kata sandi wajib diisi.';
+            try{
+                const json = await tv_postAction({action:'delete', id: tv_pendingDeleteId, password});
+                if(json.success){
+                    tv_showToast('Entri dihapus.');
+                    tv_closeDeleteModal();
+                    tv_loadData();
+                } else {
+                    tv_deleteError.textContent = json.error || 'Gagal menghapus entri.';
+                }
+            } catch(err){
+                tv_deleteError.textContent = 'Terjadi kesalahan koneksi.';
+            }
+        }
+
+        tv_deleteModal.addEventListener('click', (e)=>{ if(e.target === tv_deleteModal) tv_closeDeleteModal(); });
+        tv_deletePasswordInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') tv_confirmDelete(); });
+
+        const tv_dateFilterInput = document.getElementById('tv_dateFilter');
+        const tv_clearDateFilterBtn = document.getElementById('tv_clearDateFilter');
+
+        function tv_isSameLocalDay(isoString, ymd){
+            if(!isoString || !ymd) return false;
+            const d = new Date(isoString);
+            const localYmd = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+            return localYmd === ymd;
+        }
+
+        function tv_applyFilters(){
+            const q = document.getElementById('tv_searchInput').value.toLowerCase();
+            const tanggal = tv_dateFilterInput.value; 
+
+            tv_clearDateFilterBtn.style.display = tanggal ? 'inline-block' : 'none';
+
+            const filtered = tv_allData.filter(r => {
+                const cocokTeks = !q || r.nama.toLowerCase().includes(q) || String(r.nomorTab).toLowerCase().includes(q);
+                const cocokTanggal = !tanggal || tv_isSameLocalDay(r.peminjaman, tanggal);
+                return cocokTeks && cocokTanggal;
+            });
+
+            tv_renderTable(filtered);
+        }
+
+        document.getElementById('tv_searchInput').addEventListener('input', tv_applyFilters);
+        tv_dateFilterInput.addEventListener('change', tv_applyFilters);
+        tv_clearDateFilterBtn.addEventListener('click', ()=>{
+            tv_dateFilterInput.value = '';
+            tv_applyFilters();
+        });
+
+        setInterval(tv_loadData, 15000);
+    </script>
+</body>
+</html>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
