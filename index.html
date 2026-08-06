@@ -5,21 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Informa Apps - Bedroom Department</title>
     
-    <!-- FONTS UNTUK TABVAULT & BREAKTIME -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- TAILWINDCSS (Terutama untuk Master Nav & BreakTime) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = { theme: { extend: { colors: { primary: '#2563eb', secondary: '#1e40af', dark: '#0f172a' } } } }
     </script>
     
     <style>
-        /* ========================================== */
-        /* STYLES KHUSUS BREAKTIME PRO                */
-        /* ========================================== */
         .bt-tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
         .bt-tab-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -28,9 +23,6 @@
         .glow-text { text-shadow: 0 0 15px rgba(59, 130, 246, 0.6); }
         .spin-slow { animation: spin 3s linear infinite; }
 
-        /* ========================================== */
-        /* STYLES KHUSUS TABVAULT (ISOLASI / SCOPING) */
-        /* ========================================== */
         .tabvault-container {
             --bg:#EAF4FF; --panel:#FFFFFF; --panel-2:#F1F8FF; --border:#D7E7F7;
             --gold:#3B82C4; --gold-soft:#8FC1EA; --cream:#1F2E3D; --muted:#6B84A0;
@@ -141,9 +133,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
-    <!-- ========================================== -->
-    <!-- MASTER NAVIGATION TABS                     -->
-    <!-- ========================================== -->
+    <!-- MASTER NAVIGATION TABS -->
     <div class="bg-dark text-white p-3 flex justify-center space-x-2 md:space-x-4 shadow-lg sticky top-0 z-50">
         <button onclick="switchMasterApp('breaktime')" id="mbtn-breaktime" class="px-5 py-2.5 rounded-full font-bold text-sm md:text-base bg-primary text-white shadow-md transition-all">
             <i class="fa-solid fa-mug-hot mr-1"></i> Sistem Istirahat
@@ -157,7 +147,6 @@
     <!-- APP 1: BREAKTIME PRO (SISTEM ISTIRAHAT)    -->
     <!-- ========================================== -->
     <div id="appContainer-breaktime" class="block w-full">
-        <!-- VIEW 1: HALAMAN LOGIN -->
         <div id="bt_loginView" class="min-h-[calc(100vh-65px)] flex items-center justify-center bg-slate-900 p-4">
             <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
                 <div class="text-center mb-8">
@@ -193,7 +182,6 @@
             </div>
         </div>
 
-        <!-- VIEW 2: APLIKASI UTAMA (DASHBOARD) -->
         <div id="bt_appView" class="hidden flex-col min-h-[calc(100vh-65px)]">
             <nav class="bg-primary text-white shadow-md">
                 <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
@@ -223,7 +211,6 @@
                     </button>
                 </div>
 
-                <!-- Header Indikator Kapasitas -->
                 <div id="bt_capacityHeaders" class="grid grid-cols-2 gap-4 mb-6 transition-all duration-300">
                     <div class="bg-white border rounded-xl p-4 shadow-sm flex items-center justify-between">
                         <div>
@@ -243,7 +230,6 @@
 
                 <div id="bt_notification" class="hidden mb-4 p-4 rounded-md text-white font-medium transition-all duration-300 shadow-md"></div>
 
-                <!-- TAB 1: DASHBOARD (RIWAYAT) -->
                 <section id="bt_listTab" class="bt-tab-content active bg-white p-6 rounded-xl shadow-sm border border-gray-100">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-4 mb-4 gap-4">
                         <h2 class="text-xl font-bold text-gray-800">Monitoring Istirahat Hari Ini</h2>
@@ -272,7 +258,6 @@
                     </div>
                 </section>
 
-                <!-- TAB 2: FORM / MONITOR PRIBADI -->
                 <section id="bt_formTab" class="bt-tab-content bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
                     <div id="bt_statusQuotaPanel" class="mb-4 hidden transition-all"></div>
 
@@ -416,13 +401,11 @@
                 </tbody>
                 </table>
             </section>
-
             <footer>TABVAULT — Dibangun dengan Google Apps Script · Google Sheets</footer>
         </div>
 
         <div class="toast" id="tv_toast"></div>
 
-        <!-- Modal: Tandai Kembali -->
         <div class="modal-overlay" id="tv_returnModal">
         <div class="modal-box">
             <h3>Tandai Kembali</h3>
@@ -438,7 +421,6 @@
         </div>
         </div>
 
-        <!-- Modal: Konfirmasi Hapus (perlu kata sandi) -->
         <div class="modal-overlay" id="tv_deleteModal">
         <div class="modal-box">
             <h3>Hapus Entri</h3>
@@ -465,7 +447,6 @@
             const btnBT = document.getElementById('mbtn-breaktime');
             const btnTV = document.getElementById('mbtn-tabvault');
             
-            // Reset state
             btnBT.className = "px-5 py-2.5 rounded-full font-bold text-sm md:text-base bg-transparent text-gray-300 hover:bg-slate-800 transition-all";
             btnTV.className = "px-5 py-2.5 rounded-full font-bold text-sm md:text-base bg-transparent text-gray-300 hover:bg-slate-800 transition-all";
 
@@ -475,7 +456,6 @@
             } else {
                 document.getElementById('appContainer-tabvault').style.display = 'block';
                 btnTV.className = "px-5 py-2.5 rounded-full font-bold text-sm md:text-base bg-gold text-white shadow-md transition-all";
-                // Jalankan refresh tabvault hanya saat tab diklik agar efisien
                 if(typeof tv_loadData === 'function') tv_loadData();
             }
         }
@@ -570,22 +550,28 @@
                     
                     if(bt_currentUser) {
                         bt_userQuotaStatus = bt_getEmployeeStatus(bt_currentUser.nik);
-                        const wasPending = oldStatus && oldStatus.isPendingOrActive && !oldStatus.activeItemData;
-                        const wasActive = oldStatus && !!oldStatus.activeItemData;
-                        const isNowActive = !!bt_userQuotaStatus.activeItemData;
-                        const isNowPending = bt_userQuotaStatus.isPendingOrActive && !bt_userQuotaStatus.activeItemData;
-                        const isNowNormal = !bt_userQuotaStatus.isPendingOrActive && !bt_userQuotaStatus.activeItemData;
+                        
+                        const wasPendingReturn = oldStatus && oldStatus.isPendingReturn;
+                        const wasPendingApprove = oldStatus && oldStatus.isPendingOrActive && !oldStatus.activeItemData && !oldStatus.isPendingReturn;
+                        
+                        const isNowActive = !!bt_userQuotaStatus.activeItemData && !bt_userQuotaStatus.isPendingReturn;
+                        const isNowPendingReturn = bt_userQuotaStatus.isPendingReturn;
+                        const isNowNormal = !bt_userQuotaStatus.isPendingOrActive && !bt_userQuotaStatus.activeItemData && !bt_userQuotaStatus.isPendingReturn;
 
-                        if (wasPending && isNowActive) {
+                        if (wasPendingApprove && isNowActive) {
                             bt_showNotification("Hore! Izin Anda disetujui PS/MGR.", "success");
                             bt_checkQuotaAndUpdateUI(); 
                         } 
-                        else if (wasPending && isNowNormal) {
+                        else if (wasPendingApprove && isNowNormal) {
                             bt_showNotification("Pengajuan izin Anda ditolak/dibatalkan.", "error");
                             bt_checkQuotaAndUpdateUI(); 
                         }
-                        else if (wasActive && isNowNormal) {
-                            bt_showNotification("Masa istirahat selesai! Status Anda telah ditutup.", "success");
+                        else if (wasPendingReturn && isNowNormal) {
+                            bt_showNotification("Kepulangan Anda telah diverifikasi! Status Selesai.", "success");
+                            bt_checkQuotaAndUpdateUI();
+                        }
+                        else if (wasPendingReturn && isNowActive) {
+                            bt_showNotification("Verifikasi ditolak. Anda masih tercatat Aktif Istirahat.", "error");
                             bt_checkQuotaAndUpdateUI();
                         }
                         else {
@@ -726,7 +712,8 @@
             let smt = 0; let ps = 0;
             
             dataIzin.forEach(item => {
-                if(bt_isToday(item.tanggal) && item.status === 'Aktif (Sedang Istirahat)') {
+                // KAPASITAS DITAHAN JIKA AKTIF ATAU MENUNGGU VERIFIKASI (Mencegah over-capacity)
+                if(bt_isToday(item.tanggal) && (item.status === 'Aktif (Sedang Istirahat)' || item.status === 'Menunggu Verifikasi Kembali')) {
                     if(item.role === 'SMT') smt++;
                     if(item.role === 'PS') ps++;
                 }
@@ -754,14 +741,21 @@
             const historyToday = dataIzin.filter(item => item.nik === nik && bt_isToday(item.tanggal) && item.status !== 'Dibatalkan');
             
             let isPendingOrActive = false;
+            let isPendingReturn = false;
             let totalUsedTime = 0;
             let breakCount = 0;
             let activeItemData = null;
 
             historyToday.forEach(item => {
-                if(['Aktif (Sedang Istirahat)', 'Menunggu Persetujuan PS', 'Menunggu Persetujuan MGR'].includes(item.status)) {
+                if(['Aktif (Sedang Istirahat)'].includes(item.status)) {
                     isPendingOrActive = true;
-                    if(item.status === 'Aktif (Sedang Istirahat)') activeItemData = item;
+                    activeItemData = item;
+                } else if (['Menunggu Persetujuan PS', 'Menunggu Persetujuan MGR'].includes(item.status)) {
+                    isPendingOrActive = true;
+                } else if (item.status === 'Menunggu Verifikasi Kembali') {
+                    isPendingOrActive = true;
+                    isPendingReturn = true;
+                    activeItemData = item; // CRITICAL: Treat as active so timer renders in UI
                 } else if (item.status.includes('Selesai')) {
                     totalUsedTime += (item.durasiAktual || 0);
                     breakCount++;
@@ -772,7 +766,7 @@
             if(sisaWaktuTotal < 0) sisaWaktuTotal = 0; 
             let jatahSesiIni = Math.min(BT_MAX_SESSION_TIME, sisaWaktuTotal);
 
-            return { sisaWaktuTotal, jatahSesiIni, isPendingOrActive, activeItemData, totalUsedTime, breakCount };
+            return { sisaWaktuTotal, jatahSesiIni, isPendingOrActive, activeItemData, totalUsedTime, breakCount, isPendingReturn };
         }
 
         function bt_toggleDaruratMode() {
@@ -805,26 +799,33 @@
             headerCaps.classList.remove('hidden');
             btnSubmit.disabled = true; btnSubmit.classList.add('opacity-50', 'cursor-not-allowed');
 
-            // --- TAMPILAN 1: SEDANG ISTIRAHAT ---
+            // --- TAMPILAN 1: SEDANG ISTIRAHAT ATAU PENDING RETURN (TIMER TETAP BERJALAN) ---
             if(bt_userQuotaStatus.activeItemData) {
                 bt_startStatusPolling(); 
                 formIzin.classList.add('hidden'); 
                 headerCaps.classList.add('hidden'); 
                 
                 let actionBtnHTML = '';
-                if(bt_currentUser.role === 'SMT') {
-                    actionBtnHTML = `<div class="mt-8 bg-black/20 p-4 rounded-xl inline-block text-yellow-300 font-medium">
-                        <i class="fa-solid fa-triangle-exclamation mr-2"></i> Lapor ke Supervisor (PS) Anda jika sudah kembali bekerja.
-                    </div>`;
+                let titleText = "Masa Istirahat Berjalan";
+                let bgClass = "from-blue-900 via-slate-800 to-black border-blue-700";
+
+                if (bt_userQuotaStatus.isPendingReturn) {
+                    titleText = "Menunggu Verifikasi Kepulangan";
+                    bgClass = "from-purple-900 via-slate-800 to-black border-purple-700";
+                    actionBtnHTML = `
+                        <div class="mt-8 bg-black/40 p-4 rounded-xl inline-block text-purple-300 font-medium border border-purple-500/50">
+                            <i class="fa-solid fa-spinner fa-spin mr-2"></i> Menunggu Verifikasi PS... <br/>
+                            <span class="text-xs text-red-400 mt-1 block font-bold">*WAKTU TERUS BERJALAN HINGGA DISAHKAN.</span>
+                        </div>`;
                 } else {
                     actionBtnHTML = `<div class="mt-8">
                         <button onclick="bt_aksiReturn('${bt_userQuotaStatus.activeItemData.id}')" class="px-8 py-4 bg-red-500 hover:bg-red-600 text-white text-lg font-bold rounded-full shadow-lg transition-transform transform hover:scale-105">
-                            <i class="fa-solid fa-stopwatch mr-2"></i> Akhiri Istirahat Sekarang
+                            <i class="fa-solid fa-bell mr-2"></i> Lapor Selesai Istirahat
                         </button>
                     </div>`;
                 }
 
-                panel.className = "mb-4 p-6 md:p-12 rounded-3xl bg-gradient-to-br from-blue-900 via-slate-800 to-black border border-blue-700 shadow-2xl transition-all text-center relative";
+                panel.className = `mb-4 p-6 md:p-12 rounded-3xl bg-gradient-to-br ${bgClass} shadow-2xl transition-all text-center relative`;
                 panel.innerHTML = `
                     <div class="flex justify-between items-center w-full mb-6">
                         <div class="text-blue-300 font-bold uppercase tracking-widest text-sm flex items-center">
@@ -835,10 +836,10 @@
                         </button>
                     </div>
 
-                    <h2 class="text-2xl md:text-4xl text-white font-bold mb-6">Masa Istirahat Berjalan</h2>
+                    <h2 class="text-2xl md:text-4xl text-white font-bold mb-6">${titleText}</h2>
                     
                     <div class="bg-black/40 border border-blue-900/50 rounded-2xl p-6 md:p-10 inline-block w-full max-w-lg shadow-inner">
-                        <div class="text-blue-200 text-sm mb-2 uppercase tracking-wider font-semibold">Durasi Istirahat:</div>
+                        <div class="text-blue-200 text-sm mb-2 uppercase tracking-wider font-semibold">Durasi Aktual (Berjalan):</div>
                         <div class="live-timer text-7xl md:text-8xl font-mono text-white font-black tracking-tighter my-2 glow-text" data-timestamp="${bt_userQuotaStatus.activeItemData.timestampMulai}">
                             00<span class="blink">:</span>00
                         </div>
@@ -857,7 +858,7 @@
                 return;
             }
 
-            // --- TAMPILAN 2: PENDING APPROVAL ---
+            // --- TAMPILAN 2: PENDING APPROVAL (IZIN KELUAR) ---
             if(bt_userQuotaStatus.isPendingOrActive) {
                 bt_startStatusPolling(); 
                 panel.className = "mb-4 p-8 rounded-2xl bg-yellow-50 border border-yellow-300 shadow-lg transition-all text-center";
@@ -944,6 +945,9 @@
             return Math.round((d2.getTime() - d1.getTime()) / 60000);
         }
 
+        // ==========================================
+        // SUBMIT PENGAJUAN IZIN KELUAR
+        // ==========================================
         document.getElementById('bt_formIzin').addEventListener('submit', function(e) {
             e.preventDefault();
             bt_updateHeadcounts();
@@ -1002,19 +1006,18 @@
             bt_checkQuotaAndUpdateUI(); 
         });
 
+        // ==========================================
+        // FUNGSI OTORITAS: PERSETUJUAN KELUAR
+        // ==========================================
         function bt_aksiApprove(id, allowedRole) {
             if(bt_currentUser.role !== allowedRole) return;
-            
             let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
             const index = dataIzin.findIndex(item => item.id === id);
-            
             if (index !== -1) {
                 const item = dataIzin[index];
-
                 if(item.nik === bt_currentUser.nik) {
                     bt_showNotification("Akses ditolak! Anda tidak bisa menyetujui izin Anda sendiri.", "error"); return;
                 }
-
                 bt_updateHeadcounts();
                 if(!item.isDarurat) {
                     if(item.role === 'SMT' && bt_activeHeadcounts.smt >= BT_MAX_SMT) {
@@ -1024,7 +1027,6 @@
                         bt_showNotification("Gagal! Slot PS saat ini sudah penuh (3/3)!", "error"); return;
                     }
                 }
-
                 const jamMulai = bt_getCurrentTimeStr();
                 const batas = bt_calculateDeadline(jamMulai, item.jatahWaktu);
 
@@ -1042,19 +1044,20 @@
             }
         }
 
+        // ==========================================
+        // FUNGSI OTORITAS: PENOLAKAN KELUAR
+        // ==========================================
         function bt_aksiCancel(id, allowedRole) {
             if(bt_currentUser.role !== allowedRole && bt_currentUser.role !== 'MGR') return;
             if(!confirm('Anda yakin ingin membatalkan request ini?')) return;
 
             let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
             const index = dataIzin.findIndex(item => item.id === id);
-            
             if (index !== -1) {
                 const item = dataIzin[index];
                 if(item.nik === bt_currentUser.nik && bt_currentUser.role !== 'MGR') {
                     bt_showNotification("Akses ditolak! Pembatalan harus dilakukan pihak lain.", "error"); return;
                 }
-                
                 item.status = 'Dibatalkan';
                 item.actionBy = bt_currentUser.nama;
 
@@ -1067,16 +1070,60 @@
             }
         }
 
+        // ==========================================
+        // FUNGSI UMUM: LAPOR KEPULANGAN
+        // ==========================================
         function bt_aksiReturn(id) {
+            let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            const index = dataIzin.findIndex(item => item.id === id);
+            if (index !== -1) {
+                const item = dataIzin[index];
+                
+                if(bt_currentUser.role === 'MGR') {
+                    const jamKembaliReal = bt_getCurrentTimeStr();
+                    const durasiAktual = bt_calculateDurationInMinutes(item.jamMulai, jamKembaliReal);
+                    let kelebihan = durasiAktual - item.jatahWaktu;
+                    if(kelebihan < 0) kelebihan = 0; 
+
+                    item.jamKembali = jamKembaliReal;
+                    item.durasiAktual = durasiAktual;
+                    item.kelebihanWaktu = kelebihan;
+                    item.status = kelebihan > 0 ? 'Selesai (Terlambat)' : 'Selesai (Tepat Waktu)';
+                    item.actionBy = bt_currentUser.nama;
+                    bt_showNotification(kelebihan > 0 ? `Tercatat! Terlambat ${kelebihan} menit.` : `Ditutup. Saldo terpotong ${durasiAktual}m.`);
+                } else {
+                    item.status = 'Menunggu Verifikasi Kembali';
+                    item.actionBy = "-";
+                    bt_showNotification(`Laporan diterima. Jam terus berjalan hingga diverifikasi PS.`);
+                }
+
+                localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(dataIzin));
+                bt_updateHeadcounts();
+                bt_renderTable();
+                
+                if(item.nik === bt_currentUser.nik) {
+                    bt_checkQuotaAndUpdateUI();
+                }
+                bt_sendToGoogleSheets(item);
+            }
+        }
+
+        // ==========================================
+        // FUNGSI OTORITAS: VERIFIKASI KEPULANGAN
+        // ==========================================
+        function bt_aksiApproveReturn(id) {
+            if(bt_currentUser.role === 'SMT') return;
             let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
             const index = dataIzin.findIndex(item => item.id === id);
             
             if (index !== -1) {
                 const item = dataIzin[index];
-                
+                if(item.nik === bt_currentUser.nik && bt_currentUser.role !== 'MGR') {
+                    bt_showNotification("Akses ditolak! Minta PS lain untuk verifikasi.", "error"); return;
+                }
+
                 const jamKembaliReal = bt_getCurrentTimeStr();
                 const durasiAktual = bt_calculateDurationInMinutes(item.jamMulai, jamKembaliReal);
-                
                 let kelebihan = durasiAktual - item.jatahWaktu;
                 if(kelebihan < 0) kelebihan = 0; 
 
@@ -1089,18 +1136,44 @@
                 localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(dataIzin));
                 bt_updateHeadcounts();
                 bt_renderTable();
-                
-                if(item.nik === bt_currentUser.nik) {
-                    bt_checkQuotaAndUpdateUI();
-                }
-
                 bt_sendToGoogleSheets(item);
-
-                if(kelebihan > 0) bt_showNotification(`Tercatat! Terlambat ${kelebihan} menit.`, 'error');
-                else bt_showNotification(`Ditutup. Saldo terpotong ${durasiAktual}m.`);
+                bt_showNotification(`Kepulangan diverifikasi. Waktu dihentikan.`);
             }
         }
 
+        // ==========================================
+        // FUNGSI OTORITAS: TOLAK KEPULANGAN
+        // ==========================================
+        function bt_aksiRejectReturn(id) {
+            if(bt_currentUser.role === 'SMT') return;
+            if(!confirm('Tolak kepulangan ini dan kembalikan staf ke status Istirahat Aktif?')) return;
+            
+            let dataIzin = JSON.parse(localStorage.getItem(BT_STORAGE_KEY)) || [];
+            const index = dataIzin.findIndex(item => item.id === id);
+            
+            if (index !== -1) {
+                const item = dataIzin[index];
+                if(item.nik === bt_currentUser.nik && bt_currentUser.role !== 'MGR') {
+                    bt_showNotification("Akses ditolak!", "error"); return;
+                }
+                
+                item.status = 'Aktif (Sedang Istirahat)';
+                item.jamKembali = null;
+                item.durasiAktual = null;
+                item.kelebihanWaktu = 0;
+                item.actionBy = bt_currentUser.nama;
+
+                localStorage.setItem(BT_STORAGE_KEY, JSON.stringify(dataIzin));
+                bt_updateHeadcounts();
+                bt_renderTable();
+                bt_sendToGoogleSheets(item);
+                bt_showNotification(`Verifikasi ditolak. ${item.nama} kembali Aktif.`, 'error');
+            }
+        }
+
+        // ==========================================
+        // RENDER TABEL ADMIN
+        // ==========================================
         function bt_renderTable() {
             if(!bt_currentUser) return;
             const tableBody = document.getElementById('bt_tableBody');
@@ -1124,6 +1197,7 @@
                         if(item.status === 'Dibatalkan') labelAksi = "Dibatalkan";
                         else if(item.status.includes('Selesai')) labelAksi = "Ditutup";
                         else if(item.status === 'Aktif (Sedang Istirahat)') labelAksi = "Disetujui";
+                        else if(item.status === 'Menunggu Verifikasi Kembali' && item.actionBy !== "-") labelAksi = "Ditolak kembali";
                         
                         auditText = `<div class="text-[11px] text-gray-500 mt-1.5 pt-1.5 border-t border-gray-200 border-dashed">
                                         <i class="fa-solid fa-user-shield text-gray-400"></i> ${labelAksi} oleh: <b>${item.actionBy}</b>
@@ -1143,6 +1217,14 @@
                             ${timerDisplay}
                             ${auditText}
                         `;
+                    } else if (item.status === 'Menunggu Verifikasi Kembali') {
+                        let timerDisplay = item.timestampMulai ? `<div class="text-sm font-mono text-purple-600 font-bold mt-1.5 live-timer bg-purple-50 inline-block px-2 py-0.5 rounded border border-purple-200 shadow-inner" data-timestamp="${item.timestampMulai}">--:--</div>` : '';
+                        statusHTML = `
+                            <span class="inline-block bg-purple-100 text-purple-700 py-1 px-2 rounded font-bold text-xs animate-pulse mb-1"><i class="fa-solid fa-clipboard-check"></i> Menunggu Verifikasi</span>
+                            <div class="text-xs text-gray-600 mt-1">Mulai: <b>${bt_formatTimeDisplay(item.jamMulai)}</b> | Batas: <b class="text-red-600">${bt_formatTimeDisplay(item.batasKembali)}</b></div>
+                            ${timerDisplay}
+                            ${auditText}
+                        `;
                     } else if (item.status.includes('Selesai')) {
                         const isLate = item.status === 'Selesai (Terlambat)';
                         statusHTML = `
@@ -1158,6 +1240,7 @@
 
                     if(item.isDarurat) statusHTML += `<div class="mt-2"><span class="bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider shadow-sm">DARURAT (${item.jatahWaktu}m)</span></div>`;
 
+                    // --- OTORITAS TOMBOL TABEL ---
                     let aksiHTML = '';
                     if (bt_currentUser.role === 'SMT') {
                         aksiHTML = `<span class="text-xs text-gray-400 italic"><i class="fa-solid fa-lock text-gray-300"></i> Hanya PS/MGR</span>`;
@@ -1174,9 +1257,19 @@
                         } 
                         else if (item.status === 'Aktif (Sedang Istirahat)') {
                             if (item.nik !== bt_currentUser.nik) {
-                                aksiHTML = `<div class="flex justify-center space-x-2"><button onclick="bt_aksiReturn('${item.id}')" class="bg-primary hover:bg-secondary text-white px-3 py-1.5 rounded text-sm font-medium shadow-sm"><i class="fa-solid fa-stopwatch mr-1"></i> Kembali</button></div>`;
-                            } else aksiHTML = `<span class="text-xs text-orange-500 italic font-medium"><i class="fa-solid fa-hand"></i> Buka Panel Pribadi</span>`;
-                        } 
+                                // PS bisa force close
+                                aksiHTML = `<div class="flex justify-center space-x-2"><button onclick="bt_aksiApproveReturn('${item.id}')" class="bg-primary hover:bg-secondary text-white px-3 py-1.5 rounded text-sm font-medium shadow-sm" title="Tutup Langsung"><i class="fa-solid fa-stopwatch mr-1"></i> Tutup</button></div>`;
+                            } else aksiHTML = `<span class="text-xs text-orange-500 italic font-medium"><i class="fa-solid fa-hand"></i> Lapor via Panel Pribadi</span>`;
+                        }
+                        else if (item.status === 'Menunggu Verifikasi Kembali') {
+                            if (item.nik !== bt_currentUser.nik) {
+                                aksiHTML = `
+                                    <div class="flex justify-center space-x-2">
+                                        <button onclick="bt_aksiApproveReturn('${item.id}')" class="bg-green-600 hover:bg-green-700 text-white p-2 rounded shadow" title="Verifikasi Kepulangan"><i class="fa-solid fa-check-double"></i></button>
+                                        <button onclick="bt_aksiRejectReturn('${item.id}')" class="bg-red-500 hover:bg-red-600 text-white p-2 rounded shadow" title="Tolak (Batal Kembali)"><i class="fa-solid fa-rotate-left"></i></button>
+                                    </div>`;
+                            } else aksiHTML = `<span class="text-xs text-purple-500 italic font-medium"><i class="fa-solid fa-hand"></i> Tunggu PS Lain</span>`;
+                        }
                         else if (item.status === 'Menunggu Persetujuan MGR') {
                              aksiHTML = `<span class="text-xs text-red-500 italic font-medium"><i class="fa-solid fa-lock"></i> Otoritas MGR</span>`;
                         }
@@ -1190,6 +1283,12 @@
                                 </div>`;
                         } else if (item.status === 'Aktif (Sedang Istirahat)') {
                             aksiHTML = `<button onclick="bt_aksiReturn('${item.id}')" class="bg-primary hover:bg-secondary text-white px-3 py-1.5 rounded text-sm font-medium shadow-sm"><i class="fa-solid fa-stopwatch mr-1"></i> Tandai Kembali</button>`;
+                        } else if (item.status === 'Menunggu Verifikasi Kembali') {
+                            aksiHTML = `
+                                <div class="flex justify-center space-x-2">
+                                    <button onclick="bt_aksiApproveReturn('${item.id}')" class="bg-green-600 hover:bg-green-700 text-white p-2 rounded shadow" title="Verifikasi Kepulangan"><i class="fa-solid fa-check-double"></i></button>
+                                    <button onclick="bt_aksiRejectReturn('${item.id}')" class="bg-red-500 hover:bg-red-600 text-white p-2 rounded shadow" title="Tolak (Batal Kembali)"><i class="fa-solid fa-rotate-left"></i></button>
+                                </div>`;
                         }
                     }
                     if(aksiHTML === '') aksiHTML = `<span class="text-xs text-gray-400 italic">Selesai</span>`;
@@ -1210,6 +1309,9 @@
             }
         }
 
+        // ==========================================
+        // LIVE TIMER GLOBAL
+        // ==========================================
         setInterval(() => {
             const now = Date.now();
             document.querySelectorAll('.live-timer').forEach(el => {
@@ -1239,6 +1341,9 @@
             });
         }, 1000);
 
+        // ==========================================
+        // UTILITAS UMUM
+        // ==========================================
         function bt_sendToGoogleSheets(data) {
             if(!BT_SCRIPT_URL || BT_SCRIPT_URL === 'MASUKKAN_URL_GOOGLE_SCRIPT_ANDA_DISINI') return;
             fetch(BT_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(e=>{});
@@ -1284,7 +1389,6 @@
 
         const TV_FOTO_BY_NAMA = Object.fromEntries(TV_PESERTA.map(p => [p.nama, p.foto]));
 
-        // Preload gambar
         Object.values(TV_FOTO_BY_NAMA).forEach(src => { const img = new Image(); img.src = src; });
 
         const TV_DAFTAR_TAB = ['TAB-1','TAB-2','TAB-3','TAB-4','TAB-5','TAB-6','TAB-7','TAB-8','TAB-9','TAB-10','TAB-11','TAB-12','TAB-13','TAB-14','TAB-15','TAB-16','TAB-17','TAB-18','TAB-19','TAB-20','TAB-21','TAB-22','TAB-23','TAB-24','TAB-25'];
@@ -1406,7 +1510,6 @@
         }
 
         async function tv_loadData(){
-            // Hanya load jika tab ini sedang terbuka (efisiensi)
             if(document.getElementById('appContainer-tabvault').style.display === 'none') return;
             try{
                 const res = await fetch(TV_API_URL + '?action=list');
@@ -1561,7 +1664,6 @@
             tv_applyFilters();
         });
 
-        // Initialize Tabvault loop
         setInterval(tv_loadData, 15000);
     </script>
 </body>
