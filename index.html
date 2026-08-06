@@ -5,35 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Informa Apps - Premium Workspace</title>
     
-    <!-- GOOGLE SANS FONT -->
+    <!-- GOOGLE SANS & FONT AWESOME -->
     <link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- TAILWINDCSS DENGAN TEMA ELEGAN -->
+    <!-- TAILWINDCSS DENGAN TEMA PREMIUM -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = { 
             theme: { 
                 extend: { 
                     colors: { 
-                        primary: '#1C3A5A',    /* Elegant Blue */
-                        secondary: '#0B132B',  /* Deep Navy */
-                        dark: '#0B132B',       /* Deep Navy */
+                        primary: '#1C3A5A',    /* Elegant Navy */
                         gold: '#C5A880',       /* Champagne Gold */
-                        'gold-soft': '#E8DCC8',
-                        sage: '#4A7C59',       /* Elegant Green */
-                        copper: '#B87D4B',
-                        danger: '#B94A48'
+                        sage: '#4A7C59',       /* Success Green */
+                        copper: '#B87D4B',     /* Warning Orange */
+                        danger: '#B94A48',     /* Alert Red */
+                        surface: '#F8FAFC'     /* App Background */
                     },
                     fontFamily: {
                         sans: ['"Google Sans"', 'sans-serif'],
-                        serif: ['"Google Sans"', 'sans-serif'],
-                        mono: ['"Google Sans"', 'sans-serif'] /* Force Google Sans everywhere */
+                        mono: ['"Google Sans"', 'sans-serif']
                     },
                     boxShadow: {
-                        'premium': '0 20px 40px -15px rgba(11, 19, 43, 0.1)',
-                        'premium-hover': '0 25px 50px -12px rgba(11, 19, 43, 0.15)',
-                        'inner-premium': 'inset 0 2px 10px rgba(0,0,0,0.05)'
+                        'card': '0 10px 30px -10px rgba(28, 58, 90, 0.08)',
+                        'float': '0 20px 40px -15px rgba(28, 58, 90, 0.15)'
                     }
                 } 
             } 
@@ -41,178 +37,78 @@
     </script>
     
     <style>
-        /* ========================================== */
-        /* UNIFIED PREMIUM STYLES                     */
-        /* ========================================== */
-        :root {
-            --bg: #F8F9FB;
-            --panel: #FFFFFF;
-            --border: #E2E8F0;
-            --gold: #C5A880;
-            --cream: #0B132B;
-            --muted: #64748B;
-            --sage: #4A7C59;
-            --danger: #B94A48;
-            --radius: 16px;
-        }
-        
-        * { box-sizing: border-box; }
-        body {
-            background-color: var(--bg);
-            color: var(--cream);
-            font-family: 'Google Sans', sans-serif;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-            letter-spacing: 0.2px;
-        }
-
-        /* ANIMATIONS */
-        .tab-content { display: none; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        body { background-color: var(--surface); color: #1e293b; -webkit-font-smoothing: antialiased; }
+        .tab-content { display: none; animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .live-timer { font-variant-numeric: tabular-nums; }
         .blink { animation: blinker 1s linear infinite; }
         @keyframes blinker { 50% { opacity: 0.2; } }
         .spin-slow { animation: spin 3s linear infinite; }
-
-        /* HEADER & TYPOGRAPHY */
-        .brand-header { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; border-bottom:1px solid var(--border); padding-bottom:24px; margin-bottom:32px; flex-wrap:wrap; }
-        .seal { height:46px; min-width: 46px; border-radius:10px; border:1px solid var(--gold); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:var(--gold); flex-shrink:0; position:relative; overflow:hidden; background: #FFF; padding:0 8px; box-shadow: 0 4px 10px rgba(197, 168, 128, 0.15); }
-        .seal img { height:100%; width:auto; max-width:100%; object-fit:contain; border-radius:8px; display:block; margin:-2px;}
-        h1 { font-weight:700; font-size:32px; letter-spacing: -0.5px; margin:0; color:var(--cream); }
-        .eyebrow { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight: 600; margin:0 0 6px; }
-
-        /* MASTER NAV */
-        .master-nav-container { display: flex; justify-content: center; gap: 16px; padding: 16px 10px; position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .mbtn { background: transparent; color: #94A3B8; padding: 10px 24px; border-radius: 30px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.3s ease; border: 1px solid transparent; }
-        .mbtn:hover { color: #FFF; }
-        .mbtn.active { background: rgba(255,255,255,0.1); color: var(--gold); border-color: rgba(197, 168, 128, 0.3); }
-
-        /* TABS SUB-NAV */
-        .sub-nav { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
-        .sub-nav-btn { background: none; border: none; font-size: 14px; font-weight: 600; color: var(--muted); padding: 12px 4px; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
-        .sub-nav-btn:hover { color: var(--cream); }
-        .sub-nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
-
-        /* CARDS & PANELS */
-        .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; margin-bottom: 32px; box-shadow: var(--shadow); }
-        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; margin-bottom:32px; }
-        .stat-card { background: #FFF; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; position: relative; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); transition: transform 0.2s; }
-        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-        .stat-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
-        .stat-value { font-size: 40px; font-weight: 700; margin: 0; line-height: 1; letter-spacing: -1px; }
-
-        /* FORMS */
-        form { display: grid; gap: 16px; margin: 0; }
-        label { display: block; font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
-        input[type=text], input[type=password], input[type=number], input[type=date], select { width: 100%; background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; color: var(--cream); font-family: 'Google Sans', sans-serif; font-size: 14.5px; font-weight: 500; outline: none; transition: all 0.2s ease; appearance: none; -webkit-appearance: none; }
-        select { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%2364748B'/></svg>"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
-        select:disabled, input:disabled { opacity: 0.6; cursor: not-allowed; background: #F1F5F9; }
-        input:focus, select:focus { border-color: var(--gold); background: #FFF; box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.15); }
-
-        /* BUTTONS */
-        button { font-family: 'Google Sans', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.3px; border: none; border-radius: 10px; padding: 14px 24px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; }
-        button:active { transform: translateY(1px); }
-        .btn-primary { background: var(--cream); color: #FFFFFF; box-shadow: 0 4px 12px rgba(11,19,43,0.15); border: 1px solid transparent; }
-        .btn-primary:hover { background: #182638; box-shadow: 0 6px 16px rgba(11,19,43,0.2); }
-        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-        .btn-gold { background: var(--gold); color: #FFF; box-shadow: 0 4px 12px rgba(197,168,128,0.3); }
-        .btn-gold:hover { filter: brightness(1.05); }
-        .btn-secondary { background: #FFF; border: 1px solid var(--border); color: var(--muted); }
-        .btn-secondary:hover { border-color: var(--gold); color: var(--cream); }
-        .btn-danger { background: var(--danger); color: #FFF; }
-
-        /* TABLES */
-        .table-container { background: #FFF; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); }
-        table { width: 100%; border-collapse: collapse; }
-        thead th { text-align: left; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); padding: 18px 24px; border-bottom: 1px solid var(--border); font-weight: 600; background: #F8FAFC; }
-        tbody td { padding: 18px 24px; font-size: 14px; border-bottom: 1px solid #F1F5F9; color: var(--cream); vertical-align: middle; font-weight: 500; }
-        tbody tr:last-child td { border-bottom: none; }
-        tbody tr:hover { background: #F8FAFC; }
-        .peminjam-foto { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #FFF; box-shadow: 0 2px 6px rgba(0,0,0,0.08); background: #F1F5F9; flex-shrink: 0; }
-
-        /* STAMPS & BADGES */
-        .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
-        .badge-pending { background: #FFF3E0; color: #E67E22; border: 1px solid #FFE0B2; }
-        .badge-active { background: #E3F2FD; color: #1565C0; border: 1px solid #BBDEFB; }
-        .badge-verify { background: #F3E5F5; color: #7B1FA2; border: 1px solid #E1BEE7; }
-        .badge-success { background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }
-        .badge-danger { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
-        .badge-neutral { background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; }
-
-        /* LIVE TIMER (Tabular Nums sangat penting agar angka tidak bergetar) */
-        .timer-box { background: var(--cream); border-radius: 20px; padding: 40px 20px; text-align: center; color: white; box-shadow: 0 25px 50px -12px rgba(11,19,43,0.4); position: relative; overflow: hidden; }
-        .timer-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
-        .live-timer { font-variant-numeric: tabular-nums; font-size: 5.5rem; font-weight: 700; line-height: 1; margin: 15px 0; letter-spacing: -2px; }
-
-        /* ALERTS & MODALS */
-        .toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--cream); border: 1px solid rgba(255,255,255,0.1); color: #FFF; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 500; box-shadow: 0 10px 25px rgba(0,0,0,0.2); opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 999; display: flex; align-items: center; gap: 10px; }
-        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(11,19,43,0.6); backdrop-filter: blur(6px); z-index: 200; align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity 0.2s; }
-        .modal-overlay.show { display: flex; opacity: 1; }
-        .modal-box { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 36px; width: 100%; max-width: 360px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); transform: translateY(20px); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-        .modal-overlay.show .modal-box { transform: translateY(0); }
-        .modal-box h3 { font-size: 20px; font-weight: 700; color: var(--cream); margin: 0 0 8px; }
+        /* Custom Select Icon */
+        .select-custom { appearance: none; background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e"); background-position: right 0.75rem center; background-repeat: no-repeat; background-size: 1.25em 1.25em; padding-right: 2.5rem; }
         
-        .empty-state { text-align: center; padding: 80px 20px; color: var(--muted); }
-        .empty-state i { font-size: 48px; color: #E2E8F0; margin-bottom: 16px; display: block; }
-
-        @media (max-width: 720px) {
-            .brand-header { flex-direction: column; align-items: flex-start; gap: 16px; }
-            .tagline { text-align: left; }
-            table, thead, tbody, th, td, tr { display: block; }
-            thead { display: none; }
-            tbody tr { border: 1px solid var(--border); padding: 16px; margin-bottom: 12px; background: #FFF; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-            tbody td { border: none; padding: 8px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: right; }
-            tbody td::before { content: attr(data-label); color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-            .live-timer { font-size: 4.5rem; }
-        }
+        /* Hide scrollbar for tables */
+        .hide-scrollbar::-webkit-scrollbar { height: 6px; }
+        .hide-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        .hide-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-    <!-- MASTER NAVIGATION -->
-    <div class="master-nav-container">
-        <button onclick="switchMasterApp('breaktime')" id="mbtn-breaktime" class="mbtn active">
+    <!-- ========================================== -->
+    <!-- MASTER NAVIGATION TABS                     -->
+    <!-- ========================================== -->
+    <div class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200 px-4 py-3 flex justify-center gap-2 sm:gap-4 shadow-sm">
+        <button id="mbtn-breaktime" onclick="switchMasterApp('breaktime')" class="px-5 py-2.5 rounded-full font-bold text-sm transition-all bg-primary text-white shadow-md">
             <i class="fa-solid fa-mug-hot mr-2"></i> Sistem Istirahat
         </button>
-        <button onclick="switchMasterApp('tabvault')" id="mbtn-tabvault" class="mbtn">
+        <button id="mbtn-tabvault" onclick="switchMasterApp('tabvault')" class="px-5 py-2.5 rounded-full font-bold text-sm transition-all text-gray-500 hover:bg-gray-100 border border-transparent">
             <i class="fa-solid fa-tablet-screen-button mr-2"></i> Ledger Tab
         </button>
     </div>
 
-    <!-- ========================================== -->
-    <!-- APP 1: BREAKTIME PRO (SISTEM ISTIRAHAT)    -->
-    <!-- ========================================== -->
-    <div id="appContainer-breaktime" class="block w-full">
+    <!-- TOAST GLOBAL -->
+    <div id="global_toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-primary text-white px-6 py-3 rounded-xl shadow-float flex items-center gap-3 font-medium text-sm transition-all duration-300 opacity-0 pointer-events-none z-[999] translate-y-4"></div>
+
+
+    <!-- ======================================================================= -->
+    <!-- APP 1: BREAKTIME PRO (SISTEM ISTIRAHAT)                                 -->
+    <!-- ======================================================================= -->
+    <div id="appContainer-breaktime" class="block w-full flex-grow">
         
         <!-- LOGIN VIEW -->
-        <div id="bt_loginView" class="modal-overlay show" style="background: var(--bg);">
-            <div class="modal-box">
-                <div style="text-align: center; margin-bottom: 32px;">
-                    <div class="seal" style="margin: 0 auto 16px; width: 56px; height: 56px; border-radius: 14px;"><i class="fa-solid fa-mug-hot text-2xl"></i></div>
-                    <h3>BreakTime Pro</h3>
-                    <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">Portal Autentikasi Karyawan</p>
+        <div id="bt_loginView" class="fixed inset-0 bg-primary/95 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-[24px] shadow-float p-8 w-full max-w-sm text-center">
+                <div class="w-14 h-14 bg-blue-50 text-primary rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 border border-blue-100 shadow-inner">
+                    <i class="fa-solid fa-mug-hot"></i>
                 </div>
+                <h1 class="text-2xl font-bold text-primary mb-1">BreakTime Pro</h1>
+                <p class="text-xs text-gray-500 font-medium uppercase tracking-widest mb-8">Portal Karyawan</p>
                 
-                <form id="bt_loginForm">
+                <form id="bt_loginForm" class="space-y-4 text-left">
                     <div>
-                        <label>Otoritas (Role)</label>
-                        <select id="bt_loginRole" required>
+                        <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Otoritas (Role)</label>
+                        <select id="bt_loginRole" required class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-3 select-custom outline-none focus:border-primary focus:ring-1 focus:ring-primary transition">
                             <option value="">-- Menghubungkan... --</option>
                         </select>
                     </div>
                     <div>
-                        <label>Nama Karyawan</label>
-                        <select id="bt_loginSelect" required disabled>
+                        <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Nama Karyawan</label>
+                        <select id="bt_loginSelect" required disabled class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-3 select-custom outline-none focus:border-primary focus:ring-1 focus:ring-primary transition disabled:opacity-50">
                             <option value="">-- Pilih Otoritas Dulu --</option>
                         </select>
                     </div>
                     <div>
-                        <label>PIN Akses</label>
-                        <input type="password" id="bt_loginPin" required placeholder="••••••••">
+                        <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">PIN Akses</label>
+                        <div class="relative">
+                            <input type="password" id="bt_loginPin" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-3 outline-none focus:border-primary focus:ring-1 focus:ring-primary transition">
+                            <i class="fa-solid fa-key absolute right-4 top-3.5 text-gray-400"></i>
+                        </div>
                     </div>
-                    <button type="submit" id="bt_btnLoginBtn" disabled class="btn-primary" style="margin-top: 8px;">
+                    <button type="submit" id="bt_btnLoginBtn" disabled class="w-full bg-primary text-white font-bold py-3.5 rounded-xl hover:bg-primary/90 transition shadow-md disabled:opacity-50 mt-2">
                         Tunggu Sebentar...
                     </button>
                 </form>
@@ -220,112 +116,122 @@
         </div>
 
         <!-- MAIN DASHBOARD -->
-        <div id="bt_appView" class="hidden">
-            <div class="wrap">
-                <header class="brand-header">
-                    <div class="brand-mark">
-                        <div class="seal"><i class="fa-solid fa-mug-hot"></i></div>
+        <div id="bt_appView" class="hidden flex-col w-full">
+            <!-- Header App -->
+            <div class="max-w-6xl mx-auto w-full px-4 sm:px-8 pt-8 pb-6">
+                <div class="flex justify-between items-end border-b border-slate-200 pb-6 mb-8 flex-wrap gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white text-primary rounded-xl flex items-center justify-center text-xl border border-slate-200 shadow-sm">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
                         <div>
-                            <p class="eyebrow">Manajemen Waktu</p>
-                            <h1>BreakTime Pro</h1>
+                            <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-0.5">Manajemen Waktu</p>
+                            <h1 class="text-2xl sm:text-3xl font-bold text-primary leading-none">BreakTime Pro</h1>
                         </div>
                     </div>
-                    <div style="text-align: right; display: flex; align-items: center; gap: 16px;">
-                        <div class="hidden md:block text-right">
-                            <p class="eyebrow" id="bt_navUserRole" style="margin:0;">Role</p>
-                            <div style="font-weight:700; font-size:16px; color: var(--gold);" id="bt_navUserName">Nama</div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-right hidden sm:block">
+                            <p id="bt_navUserRole" class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-0.5">Role</p>
+                            <h2 id="bt_navUserName" class="text-lg font-bold text-gold leading-none">Nama</h2>
                         </div>
-                        <button onclick="bt_logout()" class="btn-secondary" style="padding: 10px 16px;"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
-                    </div>
-                </header>
-
-                <div class="sub-nav">
-                    <button onclick="bt_switchTab('bt_listTab')" id="bt_btn-listTab" class="sub-nav-btn active">Dashboard Status</button>
-                    <button onclick="bt_switchTab('bt_formTab')" id="bt_btn-formTab" class="sub-nav-btn">Panel Pribadi</button>
-                </div>
-
-                <div id="bt_capacityHeaders" class="stats-grid">
-                    <div class="stat-card">
-                        <p class="stat-label">Slot Istirahat SMT</p>
-                        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
-                            <p id="bt_headcountSMT" class="stat-value gold">0/4</p>
-                            <i class="fa-solid fa-users text-3xl opacity-10" style="color: var(--gold);"></i>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <p class="stat-label">Slot Istirahat PS</p>
-                        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
-                            <p id="bt_headcountPS" class="stat-value" style="color: var(--copper);">0/3</p>
-                            <i class="fa-solid fa-user-tie text-3xl opacity-10" style="color: var(--copper);"></i>
-                        </div>
+                        <button onclick="bt_logout()" class="bg-white border border-slate-200 text-slate-600 hover:text-danger hover:border-danger p-2.5 rounded-xl transition shadow-sm" title="Keluar">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        </button>
                     </div>
                 </div>
 
-                <!-- TAB 1: DASHBOARD -->
+                <!-- Tab Navigation -->
+                <div class="flex gap-6 mb-8 border-b border-slate-200">
+                    <button onclick="bt_switchTab('bt_listTab')" id="bt_btn-listTab" class="pb-3 text-sm font-bold uppercase tracking-wider text-primary border-b-2 border-primary transition">
+                        Dashboard Status
+                    </button>
+                    <button onclick="bt_switchTab('bt_formTab')" id="bt_btn-formTab" class="pb-3 text-sm font-bold uppercase tracking-wider text-gray-400 hover:text-primary transition border-b-2 border-transparent">
+                        Panel Pribadi
+                    </button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div id="bt_capacityHeaders" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-card flex justify-between items-end relative overflow-hidden">
+                        <div class="z-10">
+                            <p class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-2">Kapasitas SMT</p>
+                            <p id="bt_headcountSMT" class="text-4xl font-bold text-gold">0/4</p>
+                        </div>
+                        <i class="fa-solid fa-users text-5xl text-gold/10 absolute -right-2 -bottom-2 z-0"></i>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-card flex justify-between items-end relative overflow-hidden">
+                        <div class="z-10">
+                            <p class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-2">Kapasitas PS</p>
+                            <p id="bt_headcountPS" class="text-4xl font-bold text-copper">0/3</p>
+                        </div>
+                        <i class="fa-solid fa-user-tie text-5xl text-copper/10 absolute -right-2 -bottom-2 z-0"></i>
+                    </div>
+                </div>
+
+                <!-- CONTENT: TAB 1 (LIST) -->
                 <section id="bt_listTab" class="tab-content active">
-                    <div class="table-container p-6 md:p-8">
-                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-gray-100 pb-6">
-                            <h2 style="font-size: 20px; font-weight: 700; margin:0;">Monitoring Hari Ini</h2>
-                            <button id="bt_btnRefresh" onclick="bt_refreshData()" class="btn-secondary">
-                                <i class="fa-solid fa-arrows-rotate mr-2"></i> Segarkan Data
+                    <div class="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+                        <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-50/50">
+                            <h2 class="text-lg font-bold text-primary">Monitoring Hari Ini</h2>
+                            <button id="bt_btnRefresh" onclick="bt_refreshData()" class="bg-white border border-slate-200 hover:border-gold text-slate-600 hover:text-gold px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm w-full sm:w-auto">
+                                <i class="fa-solid fa-arrows-rotate mr-1.5"></i> Segarkan Data
                             </button>
                         </div>
-                        
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Karyawan</th>
-                                    <th>Status & Timer</th>
-                                    <th>Alasan</th>
-                                    <th style="text-align: right;">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="bt_tableBody"></tbody>
-                        </table>
-                        
-                        <div id="bt_emptyState" class="hidden empty-state">
-                            <i class="fa-solid fa-mug-hot"></i>
-                            <p style="font-weight: 600;">Belum ada aktivitas istirahat hari ini.</p>
+                        <div class="overflow-x-auto hide-scrollbar">
+                            <table class="w-full text-left min-w-[800px]">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-bold border-b border-slate-200">
+                                        <th class="p-4 pl-6">Karyawan</th>
+                                        <th class="p-4">Status & Timer</th>
+                                        <th class="p-4">Alasan</th>
+                                        <th class="p-4 pr-6 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bt_tableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                            <div id="bt_emptyState" class="hidden py-20 text-center">
+                                <i class="fa-solid fa-mug-hot text-5xl text-slate-200 mb-4 block"></i>
+                                <p class="text-slate-500 font-medium text-sm">Belum ada aktivitas istirahat hari ini.</p>
+                            </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- TAB 2: FORM / MONITOR -->
+                <!-- CONTENT: TAB 2 (FORM/PRIBADI) -->
                 <section id="bt_formTab" class="tab-content">
-                    <div id="bt_statusQuotaPanel" class="mb-6 hidden panel" style="padding: 20px; margin-bottom: 24px;"></div>
+                    <div id="bt_statusQuotaPanel" class="mb-6 hidden bg-white border border-slate-100 rounded-2xl p-5 shadow-sm"></div>
 
-                    <div class="panel">
-                        <form id="bt_formIzin" class="md:grid-cols-2">
-                            <div class="col-span-full border-b border-gray-100 pb-4 mb-2 flex justify-between items-center" style="grid-column: 1 / -1;">
-                                <h2 style="font-size: 20px; font-weight: 700; margin:0;">Form Pengajuan</h2>
-                                <button type="button" onclick="bt_refreshData(false)" class="btn-secondary" style="padding: 8px 14px; font-size: 12px;">
+                    <div class="bg-white rounded-2xl border border-slate-100 shadow-card p-6 sm:p-8">
+                        <form id="bt_formIzin" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="col-span-full flex justify-between items-center border-b border-slate-100 pb-4 mb-2">
+                                <h2 class="text-lg font-bold text-primary">Form Pengajuan Baru</h2>
+                                <button type="button" onclick="bt_refreshData(false)" class="text-slate-400 hover:text-primary transition p-2">
                                     <i class="fa-solid fa-arrows-rotate"></i>
                                 </button>
                             </div>
                             
-                            <div style="grid-column: 1 / -1; background: var(--danger-soft); padding: 16px; border-radius: 12px; border: 1px solid rgba(192,57,43,0.15); margin-bottom: 8px;">
-                                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--danger); margin:0;">
-                                    <input type="checkbox" id="bt_isDarurat" onchange="bt_toggleDaruratMode()" style="width: 18px; height: 18px; margin:0;">
-                                    <span style="font-weight: 700; font-size: 13px;">AJUKAN IZIN KHUSUS / DARURAT</span>
+                            <div class="col-span-full bg-red-50/50 border border-red-100 rounded-xl p-4 mb-2">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" id="bt_isDarurat" onchange="bt_toggleDaruratMode()" class="w-4 h-4 text-red-600 rounded border-red-300 focus:ring-red-500">
+                                    <span class="text-xs font-bold text-red-600 uppercase tracking-wide">Ajukan Izin Khusus / Darurat</span>
                                 </label>
-                                
-                                <div id="bt_daruratInputs" class="hidden mt-4 pt-4 border-t" style="border-color: rgba(192,57,43,0.1);">
-                                    <label for="bt_waktuDarurat" style="color: var(--danger);">Durasi Darurat (Menit)</label>
-                                    <input type="number" id="bt_waktuDarurat" min="1" placeholder="Contoh: 60" style="max-width: 200px;">
+                                <div id="bt_daruratInputs" class="hidden mt-4 pt-4 border-t border-red-100/50">
+                                    <label class="block text-[11px] font-bold text-red-500 uppercase tracking-wider mb-1.5">Durasi Darurat (Menit)</label>
+                                    <input type="number" id="bt_waktuDarurat" min="1" placeholder="Contoh: 60" class="w-full sm:w-1/2 bg-white border border-red-200 text-slate-700 text-sm rounded-xl px-4 py-2.5 outline-none focus:border-red-400 focus:ring-1 focus:ring-red-400">
                                 </div>
                             </div>
 
                             <div>
-                                <label>Nama</label>
-                                <input type="text" id="bt_formNama" readonly disabled>
+                                <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Nama Peminjam</label>
+                                <input type="text" id="bt_formNama" readonly disabled class="w-full bg-slate-50 border border-slate-200 text-slate-500 text-sm rounded-xl px-4 py-3 outline-none">
                             </div>
                             <div>
-                                <label>NIK & Departemen</label>
-                                <input type="text" id="bt_formNikDept" readonly disabled>
+                                <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">NIK & Departemen</label>
+                                <input type="text" id="bt_formNikDept" readonly disabled class="w-full bg-slate-50 border border-slate-200 text-slate-500 text-sm rounded-xl px-4 py-3 outline-none">
                             </div>
-                            <div style="grid-column: 1 / -1;">
-                                <label>Alasan</label>
-                                <select id="bt_alasan" required>
+                            <div class="col-span-full">
+                                <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Alasan Istirahat</label>
+                                <select id="bt_alasan" required class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-3 select-custom outline-none focus:border-primary focus:ring-1 focus:ring-primary transition">
                                     <option value="">-- Pilih Alasan --</option>
                                     <option value="Makan Siang">Makan Siang</option>
                                     <option value="Ibadah">Ibadah</option>
@@ -334,8 +240,10 @@
                                 </select>
                             </div>
 
-                            <div style="grid-column: 1 / -1; text-align: right; margin-top: 16px;">
-                                <button type="submit" id="bt_btnSubmit" class="btn-primary">Ajukan Istirahat <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                            <div class="col-span-full text-right mt-4 pt-4 border-t border-slate-100">
+                                <button type="submit" id="bt_btnSubmit" class="bg-primary text-white font-bold py-3 px-6 rounded-xl hover:bg-primary/90 transition shadow-md text-sm w-full sm:w-auto inline-flex justify-center items-center">
+                                    Ajukan Istirahat <i class="fa-solid fa-arrow-right ml-2"></i>
+                                </button>
                             </div>
                         </form>
                     </div>
@@ -345,118 +253,149 @@
     </div>
 
 
-    <!-- ========================================== -->
-    <!-- APP 2: TABVAULT (LEDGER PEMINJAMAN)        -->
-    <!-- ========================================== -->
-    <div id="appContainer-tabvault" class="hidden w-full">
-        <div class="wrap" style="padding-top: 20px;">
-            <header class="brand-header">
-                <div class="brand-mark">
-                    <div class="seal">TAB</div>
+    <!-- ======================================================================= -->
+    <!-- APP 2: TABVAULT (LEDGER PEMINJAMAN TAB)                                 -->
+    <!-- ======================================================================= -->
+    <div id="appContainer-tabvault" class="hidden w-full flex-grow">
+        <!-- Main Content -->
+        <div class="max-w-6xl mx-auto w-full px-4 sm:px-8 pt-8 pb-6">
+            
+            <!-- Header App -->
+            <div class="flex justify-between items-end border-b border-slate-200 pb-6 mb-8 flex-wrap gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-white text-gold rounded-xl flex items-center justify-center font-bold text-sm border border-slate-200 shadow-sm relative overflow-hidden">
+                        <span class="z-10 relative">TAB</span>
+                        <img src="img/logo.jpeg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20" onerror="this.style.display='none'">
+                    </div>
                     <div>
-                        <p class="eyebrow">Ledger Aset Digital</p>
-                        <h1>Peminjaman Tab</h1>
+                        <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-0.5">Ledger Aset Digital</p>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-primary leading-none">Peminjaman Tab</h1>
                     </div>
                 </div>
-                <p class="tagline">"Setiap tablet yang keluar, tercatat. Setiap yang kembali, terstempel."</p>
-            </header>
-
-            <div class="config-banner" id="tv_configBanner" style="background:var(--danger-soft); color:var(--danger); padding:14px; border-radius:12px; margin-bottom:24px; font-weight:600; display:none;">
-                <i class="fa-solid fa-triangle-exclamation mr-2"></i> API_URL belum diatur.
+                <p class="text-sm text-gray-500 italic font-medium hidden sm:block max-w-[280px] text-right">"Setiap tablet yang keluar, tercatat. Setiap yang kembali, terstempel."</p>
             </div>
 
-            <section class="stats-grid">
-                <div class="stat-card">
-                    <p class="stat-label">Total Tercatat</p>
-                    <p class="stat-value gold" id="tv_statTotal">–</p>
-                </div>
-                <div class="stat-card">
-                    <p class="stat-label">Sedang Dipinjam</p>
-                    <p class="stat-value" style="color: var(--copper);" id="tv_statOut">–</p>
-                </div>
-                <div class="stat-card">
-                    <p class="stat-label">Sudah Kembali</p>
-                    <p class="stat-value sage" id="tv_statIn">–</p>
-                </div>
-            </section>
+            <!-- Warning Banner -->
+            <div id="tv_configBanner" class="hidden mb-6 bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl text-sm font-bold flex items-center shadow-sm">
+                <i class="fa-solid fa-triangle-exclamation mr-3 text-lg"></i> API_URL Google Script belum diatur.
+            </div>
 
-            <section class="panel" style="padding: 32px;">
-                <div style="margin-bottom: 24px;">
-                    <h2 style="font-size: 20px; font-weight: 700; margin:0 0 6px;">Catat Peminjaman Baru</h2>
-                    <p style="font-size: 13px; color: var(--muted); margin:0;">Pilih nama peminjam dan nomor tab untuk membuka entri baru.</p>
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-8">
+                <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-card">
+                    <p class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-2">Total Tercatat</p>
+                    <p id="tv_statTotal" class="text-4xl font-bold text-gold leading-none">–</p>
                 </div>
-                <form id="tv_borrowForm" style="grid-template-columns: 1.5fr 1fr auto; align-items: end;">
-                    <div>
-                        <label for="tv_nama">Nama Peminjam</label>
-                        <select id="tv_nama" required><option value="" disabled selected>Pilih nama…</option></select>
+                <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-card">
+                    <p class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-2">Sedang Dipinjam</p>
+                    <p id="tv_statOut" class="text-4xl font-bold text-copper leading-none">–</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-card">
+                    <p class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-2">Sudah Kembali</p>
+                    <p id="tv_statIn" class="text-4xl font-bold text-sage leading-none">–</p>
+                </div>
+            </div>
+
+            <!-- Form Peminjaman Baru -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-card p-6 sm:p-8 mb-8">
+                <div class="mb-6 border-b border-slate-100 pb-4">
+                    <h2 class="text-lg font-bold text-primary mb-1">Catat Peminjaman Baru</h2>
+                    <p class="text-xs text-gray-500 font-medium">Pilih nama peminjam dan nomor tab untuk membuka entri baru.</p>
+                </div>
+                
+                <form id="tv_borrowForm" class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-end">
+                    <div class="sm:col-span-5">
+                        <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Nama Peminjam</label>
+                        <select id="tv_nama" required class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-3 select-custom outline-none focus:border-gold focus:ring-1 focus:ring-gold transition">
+                            <option value="" disabled selected>Pilih nama…</option>
+                        </select>
                     </div>
-                    <div>
-                        <label for="tv_nomorTab">Nomor Tab</label>
-                        <select id="tv_nomorTab" required><option value="" disabled selected>Pilih tab…</option></select>
+                    <div class="sm:col-span-4">
+                        <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Nomor Tab</label>
+                        <select id="tv_nomorTab" required class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-3 select-custom outline-none focus:border-gold focus:ring-1 focus:ring-gold transition disabled:opacity-50">
+                            <option value="" disabled selected>Pilih tab…</option>
+                        </select>
                     </div>
-                    <button type="submit" class="btn-primary" id="tv_submitBtn">Pinjamkan <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    <div class="sm:col-span-3">
+                        <button type="submit" id="tv_submitBtn" class="w-full bg-primary text-white font-bold py-3 px-4 rounded-xl hover:bg-primary/90 transition shadow-md text-sm inline-flex justify-center items-center disabled:opacity-50 h-[46px]">
+                            Pinjamkan <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
                 </form>
-            </section>
+            </div>
 
-            <section class="table-container p-6 md:p-8">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-gray-100 pb-6">
-                    <h2 style="font-size: 20px; font-weight: 700; margin:0;">Buku Ledger</h2>
-                    <div style="display:flex; gap:12px; flex-wrap:wrap; width: 100%; md:width: auto;">
-                        <input type="text" id="tv_searchInput" placeholder="Cari nama atau tab…" style="max-width: 220px; padding: 10px 14px;">
-                        <input type="date" id="tv_dateFilter" style="max-width: 160px; padding: 10px 14px;">
-                        <button type="button" class="btn-secondary" id="tv_clearDateFilter" style="display:none; padding: 10px 14px;"><i class="fa-solid fa-xmark"></i></button>
+            <!-- Tabel Ledger -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-50/50">
+                    <h2 class="text-lg font-bold text-primary">Buku Ledger</h2>
+                    <div class="flex gap-3 w-full sm:w-auto">
+                        <div class="relative w-full sm:w-48">
+                            <input type="text" id="tv_searchInput" placeholder="Cari..." class="w-full bg-white border border-slate-200 text-slate-700 text-sm rounded-lg pl-9 pr-4 py-2 outline-none focus:border-gold transition">
+                            <i class="fa-solid fa-search absolute left-3.5 top-2.5 text-gray-400 text-sm"></i>
+                        </div>
+                        <input type="date" id="tv_dateFilter" class="bg-white border border-slate-200 text-slate-700 text-sm rounded-lg px-3 py-2 outline-none focus:border-gold transition">
+                        <button type="button" id="tv_clearDateFilter" class="hidden bg-white border border-slate-200 text-gray-500 hover:text-danger hover:border-danger px-3 py-2 rounded-lg transition shadow-sm">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
                     </div>
                 </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Nama</th>
-                            <th>Nomor Tab</th>
-                            <th>Peminjaman</th>
-                            <th>Kembali</th>
-                            <th>SPV Penerima</th>
-                            <th>Status</th>
-                            <th style="text-align: right;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tv_tableBody">
-                        <tr><td colspan="7"><div class="empty-state"><i class="fa-solid fa-circle-notch fa-spin text-3xl"></i><p>Memuat data…</p></div></td></tr>
-                    </tbody>
-                </table>
-            </section>
+                
+                <div class="overflow-x-auto hide-scrollbar">
+                    <table class="w-full text-left min-w-[900px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-bold border-b border-slate-200">
+                                <th class="p-4 pl-6">Nama</th>
+                                <th class="p-4">Nomor Tab</th>
+                                <th class="p-4">Peminjaman</th>
+                                <th class="p-4">Kembali</th>
+                                <th class="p-4">SPV Penerima</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4 pr-6 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tv_tableBody" class="divide-y divide-slate-100">
+                            <tr><td colspan="7" class="py-16 text-center"><i class="fa-solid fa-circle-notch fa-spin text-3xl text-slate-300 mb-3 block"></i><p class="text-sm text-gray-500 font-medium">Memuat data...</p></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
 
         <!-- MODALS TABVAULT -->
-        <div class="modal-overlay" id="tv_returnModal">
-            <div class="modal-box">
-                <h3>Tandai Kembali</h3>
-                <p style="font-size: 13px; color: var(--muted); margin-bottom: 20px;">Pilih SPV yang menerima tablet ini.</p>
-                <label>Nama SPV</label>
-                <select id="tv_spvSelect"><option value="" disabled selected>Pilih SPV…</option></select>
-                <div class="modal-actions" style="margin-top: 24px;">
-                    <button class="btn-secondary" onclick="tv_closeReturnModal()">Batal</button>
-                    <button class="btn-gold" onclick="tv_confirmReturn()">Konfirmasi</button>
+        <div id="tv_returnModal" class="fixed inset-0 bg-primary/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+            <div class="bg-white rounded-[20px] shadow-float p-6 sm:p-8 w-full max-w-sm border border-slate-100">
+                <h3 class="text-xl font-bold text-primary mb-1">Tandai Kembali</h3>
+                <p class="text-xs text-gray-500 mb-6 font-medium">Pilih SPV yang menerima tablet ini.</p>
+                <div class="mb-6">
+                    <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Nama SPV</label>
+                    <select id="tv_spvSelect" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-3 select-custom outline-none focus:border-sage focus:ring-1 focus:ring-sage transition">
+                        <option value="" disabled selected>Pilih SPV…</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-3">
+                    <button onclick="tv_closeReturnModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold transition">Batal</button>
+                    <button onclick="tv_confirmReturn()" class="px-5 py-2.5 rounded-xl bg-sage text-white shadow-md hover:bg-sage/90 text-sm font-bold transition">Konfirmasi</button>
                 </div>
             </div>
         </div>
 
-        <div class="modal-overlay" id="tv_deleteModal">
-            <div class="modal-box">
-                <h3>Hapus Entri</h3>
-                <p style="font-size: 13px; color: var(--muted); margin-bottom: 20px;">Masukkan sandi untuk menghapus permanen.</p>
-                <label>Kata Sandi</label>
-                <input type="password" id="tv_deletePassword" placeholder="••••••••" autocomplete="off" />
-                <p class="modal-error" id="tv_deleteError" style="margin-top:8px;"></p>
-                <div class="modal-actions" style="margin-top: 16px;">
-                    <button class="btn-secondary" onclick="tv_closeDeleteModal()">Batal</button>
-                    <button class="btn-danger" onclick="tv_confirmDelete()">Hapus</button>
+        <div id="tv_deleteModal" class="fixed inset-0 bg-primary/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+            <div class="bg-white rounded-[20px] shadow-float p-6 sm:p-8 w-full max-w-sm border border-slate-100">
+                <h3 class="text-xl font-bold text-danger mb-1">Hapus Entri</h3>
+                <p class="text-xs text-gray-500 mb-6 font-medium">Masukkan sandi untuk menghapus permanen.</p>
+                <div class="mb-2">
+                    <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">Kata Sandi</label>
+                    <input type="password" id="tv_deletePassword" placeholder="••••••••" autocomplete="off" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-3 outline-none focus:border-danger focus:ring-1 focus:ring-danger transition">
+                </div>
+                <p id="tv_deleteError" class="text-xs text-danger font-bold min-h-[16px] mb-4"></p>
+                <div class="flex justify-end gap-3">
+                    <button onclick="tv_closeDeleteModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold transition">Batal</button>
+                    <button onclick="tv_confirmDelete()" class="px-5 py-2.5 rounded-xl bg-danger text-white shadow-md hover:bg-danger/90 text-sm font-bold transition">Hapus</button>
                 </div>
             </div>
         </div>
     </div>
-    
-    <!-- TOAST GLOBAL -->
-    <div class="toast" id="global_toast"></div>
+
 
     <!-- ========================================================================================= -->
     <!-- LOGIKA JAVASCRIPT GLOBAL & MASTER TAB                                                     -->
@@ -464,24 +403,33 @@
     <script>
         function showGlobalToast(message, type = 'success') {
             const notif = document.getElementById('global_toast');
-            let icon = type === 'success' ? '<i class="fa-solid fa-circle-check" style="color:var(--sage)"></i>' : '<i class="fa-solid fa-circle-exclamation" style="color:var(--danger)"></i>';
+            let icon = type === 'success' ? '<i class="fa-solid fa-circle-check text-sage"></i>' : '<i class="fa-solid fa-circle-exclamation text-danger"></i>';
             notif.innerHTML = `${icon} <span>${message}</span>`;
-            notif.classList.add('show');
-            setTimeout(() => notif.classList.remove('show'), 4000);
+            
+            // Animasi Tailwind manual
+            notif.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            
+            setTimeout(() => {
+                notif.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 4000);
         }
 
         function switchMasterApp(appName) {
             document.getElementById('appContainer-breaktime').classList.add('hidden');
             document.getElementById('appContainer-tabvault').classList.add('hidden');
-            document.getElementById('mbtn-breaktime').classList.remove('active');
-            document.getElementById('mbtn-tabvault').classList.remove('active');
+            
+            const btnBT = document.getElementById('mbtn-breaktime');
+            const btnTV = document.getElementById('mbtn-tabvault');
+            
+            btnBT.className = "px-5 py-2.5 rounded-full font-bold text-sm transition-all text-gray-500 hover:bg-gray-100 border border-transparent";
+            btnTV.className = "px-5 py-2.5 rounded-full font-bold text-sm transition-all text-gray-500 hover:bg-gray-100 border border-transparent";
 
             if(appName === 'breaktime') {
                 document.getElementById('appContainer-breaktime').classList.remove('hidden');
-                document.getElementById('mbtn-breaktime').classList.add('active');
+                btnBT.className = "px-5 py-2.5 rounded-full font-bold text-sm transition-all bg-primary text-white shadow-md";
             } else {
                 document.getElementById('appContainer-tabvault').classList.remove('hidden');
-                document.getElementById('mbtn-tabvault').classList.add('active');
+                btnTV.className = "px-5 py-2.5 rounded-full font-bold text-sm transition-all bg-primary text-white shadow-md";
                 if(typeof tv_loadData === 'function') tv_loadData();
             }
         }
@@ -646,9 +594,11 @@
                 const stillExists = bt_databaseKaryawan.find(k => k.nik === bt_currentUser.nik);
                 if(bt_databaseKaryawan.length > 0 && !stillExists) { bt_logout(); return; }
                 
-                document.getElementById('bt_loginView').classList.remove('show');
-                setTimeout(() => { document.getElementById('bt_loginView').classList.add('hidden'); }, 200);
+                document.getElementById('bt_loginView').classList.add('hidden');
+                document.getElementById('bt_loginView').classList.remove('flex');
+                
                 document.getElementById('bt_appView').classList.remove('hidden');
+                document.getElementById('bt_appView').classList.add('flex');
                 
                 document.getElementById('bt_navUserName').textContent = bt_currentUser.nama;
                 let roleText = 'Sales (SMT)';
@@ -662,8 +612,9 @@
                 bt_updateHeadcounts(); bt_checkQuotaAndUpdateUI(); bt_renderTable();
             } else {
                 document.getElementById('bt_loginView').classList.remove('hidden');
-                setTimeout(() => { document.getElementById('bt_loginView').classList.add('show'); }, 50);
+                document.getElementById('bt_loginView').classList.add('flex');
                 document.getElementById('bt_appView').classList.add('hidden');
+                document.getElementById('bt_appView').classList.remove('flex');
             }
         }
 
@@ -681,8 +632,10 @@
             bt_activeHeadcounts = { smt, ps };
             document.getElementById('bt_headcountSMT').textContent = `${smt}/${BT_MAX_SMT}`;
             document.getElementById('bt_headcountPS').textContent = `${ps}/${BT_MAX_PS}`;
-            document.getElementById('bt_headcountSMT').style.color = (smt >= BT_MAX_SMT) ? 'var(--danger)' : 'var(--gold)';
-            document.getElementById('bt_headcountPS').style.color = (ps >= BT_MAX_PS) ? 'var(--danger)' : 'var(--copper)';
+            
+            // Color changing logic based on new theme
+            document.getElementById('bt_headcountSMT').className = smt >= BT_MAX_SMT ? 'text-4xl font-bold text-danger' : 'text-4xl font-bold text-gold';
+            document.getElementById('bt_headcountPS').className = ps >= BT_MAX_PS ? 'text-4xl font-bold text-danger' : 'text-4xl font-bold text-copper';
         }
 
         function bt_getEmployeeStatus(nik) {
@@ -716,53 +669,65 @@
             const panel = document.getElementById('bt_statusQuotaPanel');
             const formIzin = document.getElementById('bt_formIzin');
             const btnSubmit = document.getElementById('bt_btnSubmit');
+            const headerCaps = document.getElementById('bt_capacityHeaders');
             const isDarurat = document.getElementById('bt_isDarurat').checked;
             
             bt_userQuotaStatus = bt_getEmployeeStatus(bt_currentUser.nik); 
             panel.classList.remove('hidden'); formIzin.parentElement.classList.remove('hidden'); 
+            headerCaps.classList.remove('hidden');
             btnSubmit.disabled = true;
 
             // TIMER BERJALAN
             if(bt_userQuotaStatus.activeItemData) {
-                bt_startStatusPolling(); formIzin.parentElement.classList.add('hidden'); 
-                let actionBtnHTML = '', titleText = "Masa Istirahat Berjalan", bgClass = "timer-box", timerStyle = "";
+                bt_startStatusPolling(); 
+                formIzin.parentElement.classList.add('hidden'); 
+                headerCaps.classList.add('hidden'); 
+                
+                let actionBtnHTML = '', titleText = "Masa Istirahat Berjalan", bgClass = "bg-primary border-primary", timerStyle = "text-white";
 
                 if (bt_userQuotaStatus.isPendingReturn) {
-                    titleText = "Menunggu Verifikasi PS"; timerStyle = "opacity: 0.7;";
+                    titleText = "Menunggu Verifikasi PS"; 
+                    bgClass = "bg-[#4B2C5C] border-[#4B2C5C]";
+                    timerStyle = "text-purple-200 opacity-80";
                     actionBtnHTML = `
-                        <div style="margin-top: 24px; background: rgba(255,255,255,0.1); padding: 14px; border-radius: 12px; font-weight: 600;">
+                        <div class="mt-8 bg-black/20 p-4 rounded-xl border border-white/10 text-purple-200 font-medium text-sm">
                             <i class="fa-solid fa-spinner fa-spin mr-2"></i> Laporan diterima. Menunggu PS menyetujui.<br/>
-                            <span style="font-size: 11px; margin-top: 6px; display: block; font-weight:400; color:#E8DCC8;">*Jam akan terus berdetak hingga diverifikasi.</span>
+                            <span class="text-[10px] uppercase tracking-widest text-red-300 mt-2 block font-bold">*Jam terus berdetak hingga diverifikasi.</span>
                         </div>`;
                 } else {
-                    actionBtnHTML = `<div style="margin-top: 30px;">
-                        <button onclick="bt_aksiReturn('${bt_userQuotaStatus.activeItemData.id}')" class="btn-danger" style="padding: 16px 32px; font-size: 16px; border-radius: 30px; box-shadow: 0 10px 20px rgba(185,74,72,0.3);">
+                    actionBtnHTML = `<div class="mt-8">
+                        <button onclick="bt_aksiReturn('${bt_userQuotaStatus.activeItemData.id}')" class="bg-danger text-white py-4 px-8 rounded-full font-bold text-sm md:text-base uppercase tracking-wider shadow-float hover:bg-danger/90 transition-transform transform hover:scale-105 inline-flex items-center">
                             <i class="fa-solid fa-bell mr-2"></i> Lapor Selesai Istirahat
                         </button>
                     </div>`;
                 }
 
-                panel.className = `mb-6 ${bgClass}`;
+                panel.className = `mb-8 p-6 md:p-12 rounded-[24px] ${bgClass} border shadow-float transition-all text-center relative overflow-hidden`;
                 panel.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; margin-bottom: 24px; align-items:center;">
-                        <span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft); font-weight:700;">
+                    <div class="flex justify-between items-center w-full mb-8">
+                        <div class="text-blue-200 font-bold uppercase tracking-widest text-[11px] flex items-center">
                             <i class="fa-solid fa-person-walking-luggage mr-2"></i> Status Anda
-                        </span>
-                        <button onclick="bt_refreshData(false)" style="background: rgba(255,255,255,0.1); border:none; color:white; padding: 8px 16px; border-radius: 20px; font-size: 11.5px; font-weight:600; cursor:pointer; transition:background 0.2s;">
-                            <i class="fa-solid fa-arrows-rotate mr-1"></i> Segarkan
+                        </div>
+                        <button onclick="bt_refreshData(false)" class="text-[10px] font-bold uppercase tracking-widest bg-black/20 hover:bg-black/30 text-white px-4 py-2 rounded-full transition flex items-center">
+                            <i class="fa-solid fa-arrows-rotate mr-1.5"></i> Segarkan Layar
                         </button>
                     </div>
-                    <h2 style="font-family:'Fraunces', serif; font-size: 32px; margin: 0 0 8px; font-weight:600;">${titleText}</h2>
-                    
-                    <div class="live-timer" data-timestamp="${bt_userQuotaStatus.activeItemData.timestampMulai}" style="${timerStyle}">00<span class="blink">:</span>00</div>
-                    <p style="font-size: 12px; color: var(--gold-soft); letter-spacing: 2px; margin:0 0 24px; text-transform:uppercase; font-weight:600;">Durasi Aktual</p>
 
-                    <div style="display:flex; justify-content:center; gap: 12px; flex-wrap: wrap;">
-                        <div style="background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 12px; font-size: 14px;">
-                            <i class="fa-regular fa-clock mr-2 opacity-70"></i> Mulai: <strong>${bt_formatTimeDisplay(bt_userQuotaStatus.activeItemData.jamMulai)}</strong>
+                    <h2 class="text-2xl md:text-4xl text-white font-bold mb-6">${titleText}</h2>
+                    
+                    <div class="bg-black/30 border border-white/5 rounded-[20px] p-6 md:p-10 inline-block w-full max-w-lg shadow-inner">
+                        <p class="text-xs text-white/50 font-bold uppercase tracking-widest mb-2">Durasi Aktual</p>
+                        <div class="live-timer text-6xl md:text-7xl ${timerStyle}" data-timestamp="${bt_userQuotaStatus.activeItemData.timestampMulai}">
+                            00<span class="blink">:</span>00
                         </div>
-                        <div style="background: rgba(185,74,72,0.2); padding: 10px 20px; border-radius: 12px; font-size: 14px; border:1px solid rgba(185,74,72,0.3);">
-                            <i class="fa-solid fa-hourglass-end mr-2 text-red-300"></i> Batas: <strong style="color:#FFBDBD">${bt_formatTimeDisplay(bt_userQuotaStatus.activeItemData.batasKembali)}</strong>
+                    </div>
+                    
+                    <div class="mt-8 flex flex-col md:flex-row justify-center gap-3">
+                        <div class="bg-black/20 border border-white/5 px-6 py-3 rounded-full text-sm font-medium text-white/80 flex items-center justify-center">
+                            <i class="fa-regular fa-clock mr-2 opacity-50"></i> Mulai: <strong class="text-white ml-1.5">${bt_formatTimeDisplay(bt_userQuotaStatus.activeItemData.jamMulai)}</strong>
+                        </div>
+                        <div class="bg-red-900/30 border border-red-500/20 px-6 py-3 rounded-full text-sm font-medium text-red-200 flex items-center justify-center">
+                            <i class="fa-solid fa-hourglass-end mr-2 opacity-50"></i> Batas: <strong class="text-red-300 ml-1.5">${bt_formatTimeDisplay(bt_userQuotaStatus.activeItemData.batasKembali)}</strong>
                         </div>
                     </div>
                     ${actionBtnHTML}
@@ -773,15 +738,12 @@
             // PENDING APPROVAL
             if(bt_userQuotaStatus.isPendingOrActive) {
                 bt_startStatusPolling(); 
-                panel.className = "mb-6 p-8 rounded-2xl transition-all text-center";
-                panel.style.background = "var(--panel)";
-                panel.style.border = "1px solid var(--gold)";
-                panel.style.boxShadow = "var(--shadow)";
+                panel.className = "mb-8 p-8 rounded-[24px] bg-orange-50 border border-orange-200 shadow-sm text-center";
                 panel.innerHTML = `
-                    <i class="fa-solid fa-hourglass-half text-5xl mb-6 block spin-slow" style="color: var(--gold);"></i>
-                    <span style="color: var(--cream); font-family:'Fraunces',serif; font-size: 24px; font-weight: 600; display: block; margin-bottom: 8px;">Pengajuan Diproses</span>
-                    <p style="color: var(--muted); margin-bottom: 24px; font-size:14px;">Menunggu Supervisor (PS) menyetujui. Layar akan beralih otomatis.</p>
-                    <button type="button" onclick="bt_refreshData(false)" class="btn-secondary" style="border-color: var(--gold); color: var(--cream);">
+                    <i class="fa-solid fa-hourglass-half text-5xl text-copper mb-6 block spin-slow"></i>
+                    <span class="text-copper text-2xl font-bold block mb-2">Pengajuan Diproses</span>
+                    <p class="text-sm text-orange-800/70 mb-8 font-medium">Menunggu Supervisor (PS) menyetujui. Layar akan beralih otomatis.</p>
+                    <button type="button" onclick="bt_refreshData(false)" class="bg-white border border-copper text-copper hover:bg-copper hover:text-white font-bold py-3 px-6 rounded-xl transition shadow-sm text-sm uppercase tracking-wider inline-flex items-center">
                         <i class="fa-solid fa-arrows-rotate mr-2"></i> Cek Manual
                     </button>
                 `;
@@ -790,16 +752,17 @@
             }
 
             // NORMAL
-            bt_stopStatusPolling(); panel.innerHTML = ""; panel.classList.add('hidden');
+            bt_stopStatusPolling(); 
+            panel.innerHTML = ""; panel.classList.add('hidden');
 
             if(bt_currentUser.role === 'MGR') {
-                document.getElementById('bt_statusQuotaPanel').innerHTML = `<div style="padding:16px; background:#F8FAFC; border:1px solid var(--border); border-radius:12px;"><span style="color:var(--gold); font-weight:700;"><i class="fa-solid fa-unlock-keyhole mr-2"></i> Mode Manager: Akses Penuh.</span></div>`;
-                document.getElementById('bt_statusQuotaPanel').classList.remove('hidden'); btnSubmit.disabled = false; return;
+                panel.innerHTML = `<div class="bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-center gap-3"><i class="fa-solid fa-unlock-keyhole text-primary text-xl"></i> <span class="text-primary font-bold text-sm">Mode Manager: Akses Penuh.</span></div>`;
+                panel.classList.remove('hidden'); btnSubmit.disabled = false; return;
             }
 
             if(isDarurat) {
-                document.getElementById('bt_statusQuotaPanel').innerHTML = `<div style="padding:16px; background:var(--danger-soft); border:1px solid rgba(185,74,72,0.2); border-radius:12px;"><span style="color:var(--danger); font-weight:700;"><i class="fa-solid fa-triangle-exclamation"></i> Mode Darurat Aktif! Mengabaikan kuota harian.</span></div>`;
-                document.getElementById('bt_statusQuotaPanel').classList.remove('hidden'); btnSubmit.disabled = false; return;
+                panel.innerHTML = `<div class="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-3"><i class="fa-solid fa-triangle-exclamation text-danger text-xl"></i> <span class="text-danger font-bold text-sm">Mode Darurat Aktif! Mengabaikan kuota harian.</span></div>`;
+                panel.classList.remove('hidden'); btnSubmit.disabled = false; return;
             }
 
             let isKapasitasPenuh = false;
@@ -807,23 +770,44 @@
             if(bt_currentUser.role === 'PS' && bt_activeHeadcounts.ps >= BT_MAX_PS) isKapasitasPenuh = true;
 
             if(isKapasitasPenuh) {
-                document.getElementById('bt_statusQuotaPanel').innerHTML = `<div style="padding:16px; background:var(--danger-soft); border:1px solid rgba(185,74,72,0.2); border-radius:12px;"><span style="color:var(--danger); font-weight:700;"><i class="fa-solid fa-ban"></i> Slot Ruangan Penuh! Tunggu rekan selesai.</span></div>`;
-                document.getElementById('bt_statusQuotaPanel').classList.remove('hidden'); return;
+                panel.innerHTML = `<div class="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-3"><i class="fa-solid fa-ban text-danger text-xl"></i> <span class="text-danger font-bold text-sm">Slot Ruangan Penuh! Tunggu rekan selesai.</span></div>`;
+                panel.classList.remove('hidden'); return;
             }
             if(bt_userQuotaStatus.sisaWaktuTotal <= 0) {
-                document.getElementById('bt_statusQuotaPanel').innerHTML = `<div style="padding:16px; background:var(--danger-soft); border:1px solid rgba(185,74,72,0.2); border-radius:12px;"><span style="color:var(--danger); font-weight:700;"><i class="fa-solid fa-ban"></i> Saldo 100 Menit Habis!</span></div>`;
-                document.getElementById('bt_statusQuotaPanel').classList.remove('hidden'); return;
+                panel.innerHTML = `<div class="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-3"><i class="fa-solid fa-ban text-danger text-xl"></i> <span class="text-danger font-bold text-sm">Saldo 100 Menit Habis!</span></div>`;
+                panel.classList.remove('hidden'); return;
             }
 
-            document.getElementById('bt_statusQuotaPanel').innerHTML = `
-                <div style="padding:16px; background:#F8FAFC; border:1px solid var(--border); border-radius:12px; display:flex; align-items:start; gap:14px;">
-                    <i class="fa-solid fa-circle-check text-2xl" style="color:var(--sage); margin-top:2px;"></i>
+            panel.innerHTML = `
+                <div class="bg-surface border border-slate-200 rounded-xl p-4 flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-2xl text-sage mt-1"></i>
                     <div>
-                        <div style="font-weight:700; color:var(--cream); font-size:15px;">Status: Siap Mengajukan</div>
-                        <div style="font-size:13px; color:var(--muted); margin-top:4px;">Saldo: <b style="color:var(--cream);">${bt_userQuotaStatus.sisaWaktuTotal}m</b> &nbsp;&bull;&nbsp; Jatah Sesi: <b style="color:var(--cream);">${bt_userQuotaStatus.jatahSesiIni}m</b></div>
+                        <div class="font-bold text-primary text-base mb-1">Status: Siap Mengajukan</div>
+                        <div class="text-[13px] text-gray-500 font-medium">Saldo: <b class="text-slate-700">${bt_userQuotaStatus.sisaWaktuTotal}m</b> &nbsp;&bull;&nbsp; Jatah Sesi: <b class="text-slate-700">${bt_userQuotaStatus.jatahSesiIni}m</b></div>
                     </div>
                 </div>`;
-            document.getElementById('bt_statusQuotaPanel').classList.remove('hidden'); btnSubmit.disabled = false;
+            panel.classList.remove('hidden'); btnSubmit.disabled = false;
+        }
+
+        function bt_getCurrentTimeStr() {
+            const now = new Date();
+            return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        }
+
+        function bt_calculateDeadline(startTimeStr, jatahMenit) {
+            const [hours, minutes] = startTimeStr.split(':').map(Number);
+            const date = new Date();
+            date.setHours(hours); date.setMinutes(minutes + parseInt(jatahMenit));
+            return String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+        }
+
+        function bt_calculateDurationInMinutes(start, end) {
+            start = bt_formatTimeDisplay(start);
+            end = bt_formatTimeDisplay(end);
+            const d1 = new Date(`01/01/2000 ${start}`);
+            let d2 = new Date(`01/01/2000 ${end}`);
+            if (d2 < d1) d2 = new Date(`01/02/2000 ${end}`); 
+            return Math.round((d2.getTime() - d1.getTime()) / 60000);
         }
 
         document.getElementById('bt_formIzin').addEventListener('submit', function(e) {
@@ -888,6 +872,7 @@
             const index = dataIzin.findIndex(item => item.id === id);
             if (index !== -1) {
                 const item = dataIzin[index];
+                
                 if(bt_currentUser.role === 'MGR') {
                     const jamKembaliReal = bt_getCurrentTimeStr(); const durasiAktual = bt_calculateDurationInMinutes(item.jamMulai, jamKembaliReal); let kelebihan = durasiAktual - item.jatahWaktu; if(kelebihan < 0) kelebihan = 0; 
                     item.jamKembali = jamKembaliReal; item.durasiAktual = durasiAktual; item.kelebihanWaktu = kelebihan; item.status = kelebihan > 0 ? 'Selesai (Terlambat)' : 'Selesai (Tepat Waktu)'; item.actionBy = bt_currentUser.nama;
@@ -932,111 +917,112 @@
             tableBody.innerHTML = ''; 
 
             if (dataIzin.length === 0) {
-                emptyState.classList.remove('hidden'); tableBody.parentElement.parentElement.classList.add('hidden');
+                emptyState.classList.remove('hidden'); tableBody.parentElement.classList.add('hidden');
             } else {
-                emptyState.classList.add('hidden'); tableBody.parentElement.parentElement.classList.remove('hidden');
+                emptyState.classList.add('hidden'); tableBody.parentElement.classList.remove('hidden');
                 dataIzin.forEach(item => {
                     let auditText = '';
                     if(item.actionBy && item.actionBy !== "-") {
                         let labelAksi = "";
                         if(item.status === 'Dibatalkan') labelAksi = "Dibatalkan"; else if(item.status.includes('Selesai')) labelAksi = "Ditutup"; else if(item.status === 'Aktif (Sedang Istirahat)') labelAksi = "Disetujui"; else if(item.status === 'Menunggu Verifikasi Kembali' && item.actionBy !== "-") labelAksi = "Ditolak verifikasi";
-                        auditText = `<div style="font-size: 11px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
-                                        <i class="fa-solid fa-user-shield mr-1"></i> ${labelAksi} oleh: <b>${item.actionBy}</b>
-                                     </div>`;
+                        auditText = `<div class="text-[10px] text-gray-400 mt-2 pt-1.5 border-t border-slate-100 uppercase tracking-widest font-bold flex items-center gap-1.5"><i class="fa-solid fa-user-shield"></i> <span>${labelAksi}: <span class="text-primary">${item.actionBy}</span></span></div>`;
                     }
 
                     let statusHTML = '';
                     if(item.status === 'Menunggu Persetujuan PS') {
-                        statusHTML = `<span class="badge badge-pending"><i class="fa-solid fa-hourglass-half"></i> Menunggu PS</span>`;
+                        statusHTML = `<span class="inline-flex items-center gap-1.5 bg-orange-50 text-copper border border-orange-200 py-1 px-2.5 rounded-full font-bold text-[10px] uppercase tracking-wider mb-2"><i class="fa-solid fa-hourglass-half"></i> Menunggu PS</span>`;
                     } else if(item.status === 'Menunggu Persetujuan MGR') {
-                        statusHTML = `<span class="badge badge-danger blink"><i class="fa-solid fa-triangle-exclamation"></i> Menunggu MGR</span>`;
+                        statusHTML = `<span class="inline-flex items-center gap-1.5 bg-red-50 text-red-600 border border-red-200 py-1 px-2.5 rounded-full font-bold text-[10px] uppercase tracking-wider animate-pulse mb-2"><i class="fa-solid fa-triangle-exclamation"></i> Menunggu MGR</span>`;
                     } else if (item.status === 'Aktif (Sedang Istirahat)') {
+                        let timerDisplay = item.timestampMulai ? `<div class="text-sm font-mono text-primary font-bold my-1 live-timer bg-blue-50 inline-block px-2.5 py-1 rounded-lg border border-blue-100 shadow-sm" data-timestamp="${item.timestampMulai}">--:--</div>` : '';
                         statusHTML = `
-                            <span class="badge badge-active mb-2"><i class="fa-solid fa-person-walking"></i> Sedang Aktif</span><br>
-                            <div class="live-timer" data-timestamp="${item.timestampMulai}" style="font-size:18px; margin: 4px 0; color: var(--primary); font-weight:700;">--:--</div>
-                            <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">Mulai: <b style="color:var(--cream);">${bt_formatTimeDisplay(item.jamMulai)}</b> | Batas: <b style="color:var(--danger);">${bt_formatTimeDisplay(item.batasKembali)}</b></div>
+                            <span class="inline-flex items-center gap-1.5 bg-primary text-white py-1 px-2.5 rounded-full font-bold text-[10px] uppercase tracking-wider mb-1"><i class="fa-solid fa-person-walking"></i> Sedang Aktif</span><br>
+                            ${timerDisplay}
+                            <div class="text-[11px] text-gray-500 font-medium">Mulai: <b>${bt_formatTimeDisplay(item.jamMulai)}</b> | Batas: <b class="text-danger">${bt_formatTimeDisplay(item.batasKembali)}</b></div>
                             ${auditText}
                         `;
                     } else if (item.status === 'Menunggu Verifikasi Kembali') {
+                        let timerDisplay = item.timestampMulai ? `<div class="text-sm font-mono text-purple-600 font-bold my-1 live-timer bg-purple-50 inline-block px-2.5 py-1 rounded-lg border border-purple-200 shadow-sm opacity-80" data-timestamp="${item.timestampMulai}">--:--</div>` : '';
                         statusHTML = `
-                            <span class="badge badge-verify mb-2 blink"><i class="fa-solid fa-clipboard-check"></i> Verifikasi PS</span><br>
-                            <div class="live-timer" data-timestamp="${item.timestampMulai}" style="font-size:18px; margin: 4px 0; color: #7B1FA2; font-weight:700;">--:--</div>
-                            <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">Lapor Jam: <b style="color:var(--cream);">${bt_formatTimeDisplay(item.jamKembali)}</b></div>
+                            <span class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-700 border border-purple-200 py-1 px-2.5 rounded-full font-bold text-[10px] uppercase tracking-wider animate-pulse mb-1"><i class="fa-solid fa-clipboard-check"></i> Verifikasi PS</span><br>
+                            ${timerDisplay}
+                            <div class="text-[11px] text-gray-500 font-medium">Lapor Jam: <b>${bt_formatTimeDisplay(item.jamKembali)}</b></div>
                             ${auditText}
                         `;
                     } else if (item.status.includes('Selesai')) {
                         const isLate = item.status === 'Selesai (Terlambat)';
+                        const badgeClass = isLate ? "bg-red-50 text-red-600 border border-red-200" : "bg-green-50 text-sage border border-green-200";
                         statusHTML = `
-                            <span class="badge ${isLate ? 'badge-danger' : 'badge-success'} mb-2">
+                            <span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full font-bold text-[10px] uppercase tracking-wider mb-2 ${badgeClass}">
                                 ${isLate ? `<i class="fa-solid fa-triangle-exclamation"></i> Terlambat (-${item.kelebihanWaktu}m)` : `<i class="fa-solid fa-check"></i> Tepat Waktu`}
                             </span>
-                            <div style="font-size: 12px; color: var(--muted);">Kembali: <b style="color:var(--cream);">${bt_formatTimeDisplay(item.jamKembali)}</b> (Durasi: ${item.durasiAktual}m)</div>
+                            <div class="text-[11px] text-gray-500 font-medium">Kembali: <b>${bt_formatTimeDisplay(item.jamKembali)}</b> (Sesi ini: ${item.durasiAktual}m)</div>
                             ${auditText}
                         `;
                     } else {
-                        statusHTML = `<span class="badge badge-neutral"><i class="fa-solid fa-ban"></i> Dibatalkan</span> ${auditText}`;
+                        statusHTML = `<span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-500 border border-slate-200 py-1 px-2.5 rounded-full font-bold text-[10px] uppercase tracking-wider mb-2"><i class="fa-solid fa-ban"></i> Dibatalkan</span> ${auditText}`;
                     }
 
-                    if(item.isDarurat) statusHTML += `<div style="margin-top: 6px;"><span style="background:var(--danger); color:#FFF; font-size:10px; padding: 3px 8px; border-radius: 6px; font-weight:700; letter-spacing:1px;">DARURAT (${item.jatahWaktu}m)</span></div>`;
+                    if(item.isDarurat) statusHTML += `<div class="mt-2"><span class="bg-danger text-white text-[9px] px-2 py-0.5 rounded border border-red-700 font-bold uppercase tracking-widest shadow-sm">DARURAT (${item.jatahWaktu}m)</span></div>`;
 
                     let aksiHTML = '';
                     if (bt_currentUser.role === 'SMT') {
-                        aksiHTML = `<span style="font-size: 11px; color: var(--muted); font-weight:600;"><i class="fa-solid fa-lock text-gray-300 mr-1"></i> Hanya PS/MGR</span>`;
+                        aksiHTML = `<span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest"><i class="fa-solid fa-lock text-gray-300 mr-1"></i> Hanya PS/MGR</span>`;
                     } else if (bt_currentUser.role === 'PS') {
                         if (item.status === 'Menunggu Persetujuan PS') {
                             if (item.nik !== bt_currentUser.nik) {
                                 aksiHTML = `
-                                    <div style="display:flex; gap:8px; justify-content:flex-end;">
-                                        <button onclick="bt_aksiApprove('${item.id}', 'PS')" class="btn-primary" style="padding: 8px 14px; font-size: 12px;"><i class="fa-solid fa-check mr-1"></i> Setuju</button>
-                                        <button onclick="bt_aksiCancel('${item.id}', 'PS')" class="btn-secondary" style="padding: 8px 14px; font-size: 12px;"><i class="fa-solid fa-xmark"></i></button>
+                                    <div class="flex flex-col sm:flex-row justify-end gap-2">
+                                        <button onclick="bt_aksiApprove('${item.id}', 'PS')" class="bg-primary hover:bg-primary/90 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition"><i class="fa-solid fa-check mr-1.5"></i> Setuju</button>
+                                        <button onclick="bt_aksiCancel('${item.id}', 'PS')" class="bg-white border border-red-200 text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition"><i class="fa-solid fa-xmark mr-1.5"></i> Tolak</button>
                                     </div>`;
-                            } else aksiHTML = `<span style="font-size: 11px; color: var(--copper); font-weight:700;"><i class="fa-solid fa-hand mr-1"></i> Tunggu PS Lain</span>`;
+                            } else aksiHTML = `<span class="text-[10px] text-copper font-bold uppercase tracking-widest"><i class="fa-solid fa-hand mr-1"></i> Tunggu PS Lain</span>`;
                         } 
                         else if (item.status === 'Aktif (Sedang Istirahat)') {
                             if (item.nik !== bt_currentUser.nik) {
-                                aksiHTML = `<button onclick="bt_aksiApproveReturn('${item.id}')" class="btn-secondary" style="padding: 8px 14px; font-size: 12px;" title="Tutup Langsung"><i class="fa-solid fa-stopwatch mr-1"></i> Force Close</button>`;
-                            } else aksiHTML = `<span style="font-size: 11px; color: var(--gold); font-weight:700;"><i class="fa-solid fa-hand mr-1"></i> Buka Panel Pribadi</span>`;
+                                aksiHTML = `<button onclick="bt_aksiApproveReturn('${item.id}')" class="bg-white border border-slate-300 text-slate-600 hover:bg-slate-50 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition" title="Tutup Langsung"><i class="fa-solid fa-stopwatch mr-1.5"></i> Force Close</button>`;
+                            } else aksiHTML = `<span class="text-[10px] text-primary font-bold uppercase tracking-widest"><i class="fa-solid fa-hand mr-1"></i> Buka Panel Pribadi</span>`;
                         }
                         else if (item.status === 'Menunggu Verifikasi Kembali') {
                             if (item.nik !== bt_currentUser.nik) {
                                 aksiHTML = `
-                                    <div style="display:flex; gap:8px; justify-content:flex-end;">
-                                        <button onclick="bt_aksiApproveReturn('${item.id}')" class="btn-primary" style="padding: 8px 14px; font-size: 12px; background:var(--sage);"><i class="fa-solid fa-check-double mr-1"></i> Sahkan</button>
-                                        <button onclick="bt_aksiRejectReturn('${item.id}')" class="btn-secondary" style="padding: 8px 14px; font-size: 12px; color:var(--danger);" title="Tolak & Lanjut Istirahat"><i class="fa-solid fa-rotate-left"></i></button>
+                                    <div class="flex flex-col sm:flex-row justify-end gap-2">
+                                        <button onclick="bt_aksiApproveReturn('${item.id}')" class="bg-sage hover:bg-sage/90 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition" title="Verifikasi Kepulangan"><i class="fa-solid fa-check-double mr-1.5"></i> Sahkan</button>
+                                        <button onclick="bt_aksiRejectReturn('${item.id}')" class="bg-white border border-red-200 text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition" title="Tolak & Lanjut Istirahat"><i class="fa-solid fa-rotate-left mr-1.5"></i> Tolak</button>
                                     </div>`;
-                            } else aksiHTML = `<span style="font-size: 11px; color: var(--purple); font-weight:700;"><i class="fa-solid fa-hand mr-1"></i> Tunggu PS Lain</span>`;
+                            } else aksiHTML = `<span class="text-[10px] text-purple-500 font-bold uppercase tracking-widest"><i class="fa-solid fa-hand mr-1"></i> Tunggu PS Lain</span>`;
                         }
                         else if (item.status === 'Menunggu Persetujuan MGR') {
-                             aksiHTML = `<span style="font-size: 11px; color: var(--danger); font-weight:600;"><i class="fa-solid fa-lock mr-1"></i> Otoritas MGR</span>`;
+                             aksiHTML = `<span class="text-[10px] text-danger font-bold uppercase tracking-widest"><i class="fa-solid fa-lock mr-1"></i> Otoritas MGR</span>`;
                         }
                     } else if (bt_currentUser.role === 'MGR') {
                         if (item.status === 'Menunggu Persetujuan MGR' || item.status === 'Menunggu Persetujuan PS') {
                             aksiHTML = `
-                                <div style="display:flex; gap:8px; justify-content:flex-end;">
-                                    <button onclick="bt_aksiApprove('${item.id}', 'MGR')" class="btn-primary" style="padding: 8px 14px; font-size: 12px;"><i class="fa-solid fa-check mr-1"></i> Setuju</button>
-                                    <button onclick="bt_aksiCancel('${item.id}', 'MGR')" class="btn-secondary" style="padding: 8px 14px; font-size: 12px;"><i class="fa-solid fa-xmark"></i></button>
+                                <div class="flex flex-col sm:flex-row justify-end gap-2">
+                                    <button onclick="bt_aksiApprove('${item.id}', 'MGR')" class="bg-primary hover:bg-primary/90 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition" title="Setujui (Bypass)"><i class="fa-solid fa-check mr-1.5"></i> Setuju</button>
+                                    <button onclick="bt_aksiCancel('${item.id}', 'MGR')" class="bg-white border border-red-200 text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition" title="Tolak (Bypass)"><i class="fa-solid fa-xmark mr-1.5"></i> Tolak</button>
                                 </div>`;
                         } else if (item.status === 'Aktif (Sedang Istirahat)') {
-                            aksiHTML = `<button onclick="bt_aksiReturn('${item.id}')" class="btn-secondary" style="padding: 8px 14px; font-size: 12px;"><i class="fa-solid fa-stopwatch mr-1"></i> Tutup Paksa</button>`;
+                            aksiHTML = `<button onclick="bt_aksiReturn('${item.id}')" class="bg-white border border-slate-300 text-slate-600 hover:bg-slate-50 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition"><i class="fa-solid fa-stopwatch mr-1.5"></i> Tutup Paksa</button>`;
                         } else if (item.status === 'Menunggu Verifikasi Kembali') {
                             aksiHTML = `
-                                <div style="display:flex; gap:8px; justify-content:flex-end;">
-                                    <button onclick="bt_aksiApproveReturn('${item.id}')" class="btn-primary" style="padding: 8px 14px; font-size: 12px; background:var(--sage);"><i class="fa-solid fa-check-double mr-1"></i> Sahkan</button>
-                                    <button onclick="bt_aksiRejectReturn('${item.id}')" class="btn-secondary" style="padding: 8px 14px; font-size: 12px; color:var(--danger);"><i class="fa-solid fa-rotate-left"></i></button>
+                                <div class="flex flex-col sm:flex-row justify-end gap-2">
+                                    <button onclick="bt_aksiApproveReturn('${item.id}')" class="bg-sage hover:bg-sage/90 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition" title="Verifikasi Kepulangan"><i class="fa-solid fa-check-double mr-1.5"></i> Sahkan</button>
+                                    <button onclick="bt_aksiRejectReturn('${item.id}')" class="bg-white border border-red-200 text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition" title="Tolak (Batal Kembali)"><i class="fa-solid fa-rotate-left mr-1.5"></i> Tolak</button>
                                 </div>`;
                         }
                     }
-                    if(aksiHTML === '') aksiHTML = `<span style="font-size: 11px; color: var(--muted); font-weight:600;"><i class="fa-solid fa-check-circle mr-1"></i> Selesai</span>`;
+                    if(aksiHTML === '') aksiHTML = `<span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest"><i class="fa-solid fa-check-circle mr-1"></i> Selesai</span>`;
 
                     const row = `
-                        <tr>
+                        <tr class="hover:bg-slate-50/50 transition duration-150">
                             <td data-label="Karyawan">
-                                <div style="font-weight: 700; color: var(--cream); font-size: 16px; margin-bottom: 4px;">${item.nama}</div>
-                                <div style="font-size: 12px; color: var(--muted);"><span style="color: var(--gold); font-weight:700;">${item.role}</span> | ${item.departemen}</div>
+                                <div class="font-bold text-primary text-[15px] mb-0.5">${item.nama}</div>
+                                <div class="text-[11px] text-gray-500 font-bold uppercase tracking-widest"><span class="text-gold">${item.role}</span> | ${item.departemen}</div>
                             </td>
                             <td data-label="Status">${statusHTML}</td>
-                            <td data-label="Alasan" style="color: var(--muted);">${item.alasan}</td>
-                            <td data-label="Aksi" style="text-align: right;">${aksiHTML}</td>
+                            <td data-label="Alasan" class="text-sm font-medium text-slate-600">${item.alasan}</td>
+                            <td data-label="Aksi" class="sm:text-right">${aksiHTML}</td>
                         </tr>
                     `;
                     tableBody.innerHTML += row;
@@ -1055,9 +1041,9 @@
                 const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
                 const s = String(diff % 60).padStart(2, '0');
                 
-                if (el.classList.contains('text-7xl') || el.classList.contains('text-8xl')) {
+                if (el.classList.contains('text-7xl') || el.classList.contains('text-8xl') || el.classList.contains('text-6xl')) {
                     el.innerHTML = h > 0 ? `${String(h).padStart(2, '0')}<span class="blink">:</span>${m}<span class="blink">:</span>${s}` : `${m}<span class="blink">:</span>${s}`;
-                    if(h > 0) el.style.fontSize = '4.5rem';
+                    if(h > 0) el.classList.replace('md:text-8xl', 'md:text-7xl');
                 } else {
                     el.innerHTML = h > 0 ? `${h}j ${m}m ${s}s` : `${m}m ${s}s`;
                 }
@@ -1066,18 +1052,21 @@
 
         function bt_switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.sub-nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('bt_btn-listTab').className = "pb-3 text-sm font-bold uppercase tracking-wider text-gray-400 hover:text-primary transition border-b-2 border-transparent";
+            document.getElementById('bt_btn-formTab').className = "pb-3 text-sm font-bold uppercase tracking-wider text-gray-400 hover:text-primary transition border-b-2 border-transparent";
+            
             document.getElementById(tabId).classList.add('active');
-            document.getElementById('bt_btn-' + tabId.replace('bt_', '')).classList.add('active');
+            document.getElementById('bt_btn-' + tabId.replace('bt_', '')).className = "pb-3 text-sm font-bold uppercase tracking-wider text-primary border-b-2 border-primary transition";
+            
             if (tabId === 'bt_listTab') { bt_updateHeadcounts(); bt_renderTable(); }
             else { bt_updateHeadcounts(); bt_checkQuotaAndUpdateUI(); }
         }
     </script>
 
 
-    <!-- ========================================================================================= -->
-    <!-- LOGIKA JAVASCRIPT: TABVAULT (LEDGER PEMINJAMAN TAB)                                       -->
-    <!-- ========================================================================================= -->
+    <!-- ======================================================================= -->
+    <!-- LOGIKA JAVASCRIPT: TABVAULT (LEDGER PEMINJAMAN TAB)                     -->
+    <!-- ======================================================================= -->
     <script>
         const TV_API_URL = 'https://script.google.com/macros/s/AKfycbz89KiyFCn2PPeiU6O-3dqL33UdinYwq7DYnaUbsrxLpZVT-uBB8NIGqhebPNcc4Kiffw/exec';
 
@@ -1099,13 +1088,10 @@
         const TV_DAFTAR_SPV = ['AMIN','ASSYIFA','BILLY','DIVA','ENI','GHINA','HANS','LINDA','LUCKI','OZZY','PRASS','RIZKI','TAKIM','UBAI','WAYUDDIN','ZAHRA','ZAINUL'];
 
         const tv_tableBody = document.getElementById('tv_tableBody');
-        const tv_configBanner = document.getElementById('tv_configBanner');
         const tv_namaSelect = document.getElementById('tv_nama');
         const tv_tabSelect = document.getElementById('tv_nomorTab');
         const tv_submitBtn = document.getElementById('tv_submitBtn');
         const tv_spvSelect = document.getElementById('tv_spvSelect');
-        const tv_returnModal = document.getElementById('tv_returnModal');
-        const tv_deleteModal = document.getElementById('tv_deleteModal');
         const tv_deletePasswordInput = document.getElementById('tv_deletePassword');
         
         let tv_allData = [];
@@ -1113,7 +1099,7 @@
         let tv_pendingReturnId = null;
         let tv_pendingDeleteId = null;
 
-        if (!TV_API_URL || TV_API_URL.includes('GANTI_DENGAN')) tv_configBanner.style.display = 'block';
+        if (!TV_API_URL || TV_API_URL.includes('GANTI_DENGAN')) document.getElementById('tv_configBanner').classList.remove('hidden');
 
         function tv_populateSelects(){
             TV_PESERTA.forEach(p => { const opt = document.createElement('option'); opt.value = p.nama; opt.textContent = p.nama; tv_namaSelect.appendChild(opt); });
@@ -1138,7 +1124,7 @@
 
             const adaTabTersedia = tabTersedia.length > 0;
             tv_tabSelect.disabled = !adaTabTersedia; tv_submitBtn.disabled = !adaTabTersedia;
-            tv_submitBtn.innerHTML = adaTabTersedia ? 'Pinjamkan <i class="fa-solid fa-arrow-right ml-1"></i>' : 'Semua tab dipinjam';
+            tv_submitBtn.innerHTML = adaTabTersedia ? 'Pinjamkan <i class="fa-solid fa-arrow-right ml-1.5"></i>' : 'Semua tab dipinjam';
         }
 
         function tv_fmtDate(iso){
@@ -1152,23 +1138,28 @@
         }
 
         function tv_renderTable(data){
-            if(!data.length){ tv_tableBody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fa-solid fa-tablet-screen-button"></i><p>Ledger masih kosong.</p></div></td></tr>`; return; }
+            if(!data.length){ tv_tableBody.innerHTML = `<tr><td colspan="7" class="py-16 text-center"><i class="fa-solid fa-tablet-screen-button text-4xl text-slate-200 mb-3 block"></i><p class="text-sm text-gray-500 font-medium">Ledger masih kosong.</p></td></tr>`; return; }
             tv_tableBody.innerHTML = data.map(r => {
                 const foto = TV_FOTO_BY_NAMA[r.nama];
                 const fotoTag = foto ? `<img class="peminjam-foto" src="${foto}" loading="eager" alt="${tv_escapeHtml(r.nama)}" onerror="this.style.display='none'">` : "";      
                 return `
-                <tr>
-                    <td data-label="Nama"><div class="peminjam-cell">${fotoTag}<strong>${tv_escapeHtml(r.nama)}</strong></div></td>
-                    <td data-label="Nomor Tab"><span class="nomor-tab">${tv_escapeHtml(r.nomorTab)}</span></td>
-                    <td data-label="Peminjaman"><span class="text-xs text-gray-500 font-mono">${tv_fmtDate(r.peminjaman)}</span></td>
-                    <td data-label="Kembali"><span class="text-xs text-gray-500 font-mono">${r.kembali ? tv_fmtDate(r.kembali) : '—'}</span></td>
-                    <td data-label="SPV Penerima">${r.spv ? tv_escapeHtml(r.spv) : '—'}</td>
-                    <td data-label="Status">
-                    ${r.kembali ? `<span class="badge badge-success"><i class="fa-solid fa-check"></i> Kembali</span>` : `<span class="badge badge-pending" style="color:var(--copper); border-color:rgba(192,122,62,0.3); background:var(--copper-soft);"><i class="fa-solid fa-tablet"></i> Dipinjam</span>`}
+                <tr class="hover:bg-slate-50/50 transition duration-150">
+                    <td data-label="Nama">
+                        <div class="flex items-center gap-3">
+                            ${fotoTag}
+                            <strong class="text-[15px] text-primary">${tv_escapeHtml(r.nama)}</strong>
+                        </div>
                     </td>
-                    <td data-label="Aksi" style="text-align:right;">
-                    ${!r.kembali ? `<button class="btn-secondary" style="padding:8px 12px; font-size:12px; color:var(--sage); border-color:var(--sage);" onclick="tv_markReturn('${r.id}')">Tandai Kembali</button>` : ''}
-                    <button class="btn-secondary" style="padding:8px 12px; font-size:12px; border:none;" onclick="tv_markDelete('${r.id}')" title="Hapus entri"><i class="fa-solid fa-trash-can hover:text-red-500 transition"></i></button>
+                    <td data-label="Nomor Tab"><span class="font-mono text-gold font-bold text-sm bg-orange-50 px-2.5 py-1 rounded-md border border-orange-100">${tv_escapeHtml(r.nomorTab)}</span></td>
+                    <td data-label="Peminjaman"><span class="text-xs text-gray-500 font-medium">${tv_fmtDate(r.peminjaman)}</span></td>
+                    <td data-label="Kembali"><span class="text-xs text-gray-500 font-medium">${r.kembali ? tv_fmtDate(r.kembali) : '—'}</span></td>
+                    <td data-label="SPV Penerima" class="text-sm font-bold text-slate-600">${r.spv ? tv_escapeHtml(r.spv) : '—'}</td>
+                    <td data-label="Status">
+                    ${r.kembali ? `<span class="inline-flex items-center gap-1.5 bg-green-50 text-sage border border-green-200 py-1 px-2.5 rounded-full font-bold text-[10px] uppercase tracking-wider"><i class="fa-solid fa-check"></i> Kembali</span>` : `<span class="inline-flex items-center gap-1.5 bg-orange-50 text-copper border border-orange-200 py-1 px-2.5 rounded-full font-bold text-[10px] uppercase tracking-wider"><i class="fa-solid fa-tablet"></i> Dipinjam</span>`}
+                    </td>
+                    <td data-label="Aksi" class="sm:text-right">
+                    ${!r.kembali ? `<button class="bg-white border border-sage text-sage hover:bg-green-50 px-3 py-1.5 rounded-lg text-xs font-bold transition mr-2" onclick="tv_markReturn('${r.id}')">Tandai Kembali</button>` : ''}
+                    <button class="text-gray-400 hover:text-danger hover:bg-red-50 p-2 rounded-lg transition" onclick="tv_markDelete('${r.id}')" title="Hapus entri"><i class="fa-solid fa-trash-can"></i></button>
                     </td>
                 </tr>
                 `;
@@ -1189,7 +1180,7 @@
                         tv_renderStats(tv_allData); tv_applyFilters(); tv_updateTabOptions(tv_allData);
                     }
                 } else { showGlobalToast('Gagal memuat data Tab: ' + json.error, 'error'); }
-            } catch(err){ tv_tableBody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fa-solid fa-triangle-exclamation text-red-400"></i><p>Tidak bisa terhubung ke API Tabvault.</p></div></td></tr>`; }
+            } catch(err){ tv_tableBody.innerHTML = `<tr><td colspan="7" class="py-16 text-center"><i class="fa-solid fa-triangle-exclamation text-4xl text-red-300 mb-3 block"></i><p class="text-sm text-gray-500 font-medium">Tidak bisa terhubung ke API Tabvault.</p></td></tr>`; }
         }
 
         async function tv_postAction(payload){
@@ -1211,11 +1202,11 @@
                 if(json.success){ showGlobalToast(`Tercatat: ${nama} meminjam ${nomorTab}`); document.getElementById('tv_borrowForm').reset(); await tv_loadData(); } 
                 else { showGlobalToast('Gagal: ' + json.error, 'error'); }
             } catch(err){ showGlobalToast('Terjadi kesalahan koneksi.', 'error'); }
-            tv_submitBtn.disabled = false; tv_submitBtn.innerHTML = 'Pinjamkan <i class="fa-solid fa-arrow-right ml-1"></i>'; tv_updateTabOptions(tv_allData);
+            tv_submitBtn.disabled = false; tv_submitBtn.innerHTML = 'Pinjamkan <i class="fa-solid fa-arrow-right ml-1.5"></i>'; tv_updateTabOptions(tv_allData);
         });
 
-        function tv_markReturn(id){ tv_pendingReturnId = id; tv_spvSelect.value = ''; document.getElementById('tv_returnModal').classList.add('show'); }
-        function tv_closeReturnModal(){ document.getElementById('tv_returnModal').classList.remove('show'); tv_pendingReturnId = null; }
+        function tv_markReturn(id){ tv_pendingReturnId = id; tv_spvSelect.value = ''; document.getElementById('tv_returnModal').classList.remove('hidden'); document.getElementById('tv_returnModal').classList.add('flex'); }
+        function tv_closeReturnModal(){ document.getElementById('tv_returnModal').classList.add('hidden'); document.getElementById('tv_returnModal').classList.remove('flex'); tv_pendingReturnId = null; }
 
         async function tv_confirmReturn(){
             const spv = tv_spvSelect.value;
@@ -1231,10 +1222,10 @@
 
         function tv_markDelete(id){
             tv_pendingDeleteId = id; tv_deletePasswordInput.value = ''; document.getElementById('tv_deleteError').textContent = '';
-            document.getElementById('tv_deleteModal').classList.add('show'); setTimeout(()=> tv_deletePasswordInput.focus(), 50);
+            document.getElementById('tv_deleteModal').classList.remove('hidden'); document.getElementById('tv_deleteModal').classList.add('flex'); setTimeout(()=> tv_deletePasswordInput.focus(), 50);
         }
 
-        function tv_closeDeleteModal(){ document.getElementById('tv_deleteModal').classList.remove('show'); tv_pendingDeleteId = null; }
+        function tv_closeDeleteModal(){ document.getElementById('tv_deleteModal').classList.add('hidden'); document.getElementById('tv_deleteModal').classList.remove('flex'); tv_pendingDeleteId = null; }
 
         async function tv_confirmDelete(){
             const password = tv_deletePasswordInput.value;
@@ -1260,7 +1251,8 @@
         function tv_applyFilters(){
             const q = document.getElementById('tv_searchInput').value.toLowerCase();
             const tanggal = tv_dateFilterInput.value; 
-            tv_clearDateFilterBtn.style.display = tanggal ? 'inline-block' : 'none';
+            
+            if(tanggal) { tv_clearDateFilterBtn.classList.remove('hidden'); } else { tv_clearDateFilterBtn.classList.add('hidden'); }
 
             const filtered = tv_allData.filter(r => {
                 const cocokTeks = !q || r.nama.toLowerCase().includes(q) || String(r.nomorTab).toLowerCase().includes(q);
